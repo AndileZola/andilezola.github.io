@@ -1,47 +1,4042 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yaka-I-kaya — House Plans, Regional Hardware BOQ & Builder Booking</title>
+  <style>
+    :root {
+      /* Palette sampled directly from reference UI */
+      --bg: #f4f2ec;
+      --surface: #ffffff;
+      --surface-tint: #f8f7f3;
+      --ink: #262926;
+      --muted: #767873;
+      --divider: #efede7;
+      --border-subtle: #e5e2da;
 
-    <title>My First Website</title>
+      --forest: #264836;
+      --forest-hover: #1d382a;
+      --forest-soft: #e6ede9;
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f4f4;
-            color: #333;
-        }
+      /* Organic Earth Swatches */
+      --earth-clay: #7f573d;
+      --earth-sage: #91a296;
+      --earth-sand: #d2c5aa;
+      --earth-terracotta: #a84d39;
+      --earth-terracotta-soft: #f9ece9;
+      --gold: #b4691e;
+      --wa: #1f7a5c;
 
-        header {
-            background: #24292f;
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }
+      /* Radii & Shadows */
+      --radius-card: 24px;
+      --radius-subcard: 18px;
+      --radius-swatch: 12px;
+      --radius-pill: 14px;
+      --radius-input: 12px;
+      --shadow-card: 0 12px 32px -8px rgba(38, 41, 38, 0.05), 0 2px 6px -1px rgba(38, 41, 38, 0.03);
+      --shadow-hover: 0 18px 38px -10px rgba(38, 72, 54, 0.12), 0 4px 12px -2px rgba(38, 41, 38, 0.04);
 
-        main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-        }
-    </style>
+      /* Clean Modern Sans Hierarchy */
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 28px 18px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header / Top Card */
+    header {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px 30px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .header-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+      background: var(--surface-tint);
+      padding: 10px 16px;
+      border-radius: var(--radius-input);
+    }
+
+    .header-meta strong {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border-radius: var(--radius-subcard);
+      box-shadow: var(--shadow-card);
+      padding: 16px 22px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .filter-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    select, input[type="text"], input[type="date"], textarea {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: var(--radius-input);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-tint);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
+      border-color: var(--forest);
+      background: var(--surface);
+    }
+
+    /* BOQ Store & Location Filter Strip */
+    .boq-filter-panel {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-subcard);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .boq-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .boq-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .boq-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .boq-field select, .boq-field input {
+      width: 100%;
+      background: var(--surface);
+    }
+
+    .store-meta-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .store-badge {
+      background: var(--forest);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .price-delta-pos {
+      color: var(--earth-terracotta);
+      font-weight: 600;
+    }
+
+    .price-delta-neg {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    /* Plans Grid */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+      gap: 24px;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .plan-blueprint {
+      background: var(--surface-tint);
+      border-radius: var(--radius-subcard);
+      padding: 16px;
+      position: relative;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .plan-code {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--earth-clay);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .plan-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .plan-body {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .specs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-item strong {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cost-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cost-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .cost-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pill Buttons matching Checkout CTA */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--forest-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--forest);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      width: auto;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    /* Views */
+    .hidden {
+      display: none !important;
+    }
+
+    .details-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .details-panel {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+
+    .details-top-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.45fr;
+      gap: 28px;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    @media (max-width: 820px) {
+      .details-top-grid {
+        grid-template-columns: 1fr;
+      }
+      .details-panel {
+        padding: 20px;
+      }
+    }
+
+    .details-blueprint-box {
+      background: var(--surface-tint);
+      border-radius: var(--radius-subcard);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .details-blueprint-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .spec-grid-detail {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 22px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+    }
+
+    .spec-grid-detail div {
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .spec-grid-detail span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .spec-grid-detail strong {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Cost KPIs */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-box {
+      border-radius: var(--radius-subcard);
+      padding: 18px 20px;
+      background: var(--surface-tint);
+      border: 1px solid var(--divider);
+    }
+
+    .kpi-box.total {
+      background: var(--forest-soft);
+      border-color: transparent;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-box.total .kpi-label {
+      color: var(--forest);
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.015em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-heading small {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Tables (Cart line-item inspired) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 34px;
+      border-radius: var(--radius-subcard);
+      border: 1px solid var(--divider);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    th {
+      background: var(--surface-tint);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    tr.category-row td {
+      background: var(--surface-tint);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--forest);
+      padding-top: 14px;
+      padding-bottom: 10px;
+    }
+
+    tr.total-row td {
+      background: var(--forest-soft);
+      font-weight: 700;
+      color: var(--forest);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: none;
+      font-size: 0.95rem;
+    }
+
+    /* Builders List */
+    .builders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .builder-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-subcard);
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .builder-card.selected-card {
+      border: 2px solid var(--forest);
+      box-shadow: 0 8px 24px -6px rgba(38, 72, 54, 0.14);
+    }
+
+    .builder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .builder-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .builder-reg {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-verified {
+      background: var(--earth-sage);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .builder-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-tint);
+      border-radius: var(--radius-input);
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 0.84rem;
+    }
+
+    .builder-metrics div span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .builder-metrics div strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .builder-notes {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* Direct Contact Strip (WhatsApp & Email) */
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .contact-chip.wa {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .contact-chip.wa:hover {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .contact-chip.email {
+      background: var(--surface-tint);
+      color: var(--ink);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-chip.email:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Progress-style Availability Bar */
+    .avail-banner {
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-input);
+    }
+
+    .avail-banner.free {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .avail-banner.busy {
+      background: var(--earth-terracotta-soft);
+      color: var(--earth-terracotta);
+    }
+
+    .avail-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(38, 72, 54, 0.15);
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .avail-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--forest);
+    }
+
+    .avail-banner.busy .avail-track {
+      background: rgba(168, 77, 57, 0.18);
+    }
+
+    .avail-banner.busy .avail-fill {
+      background: var(--earth-terracotta);
+    }
+
+    .builder-footer {
+      border-top: 1px solid var(--divider);
+      padding-top: 12px;
+    }
+
+    .builder-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .quote-btn, .profile-btn, .book-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .profile-btn {
+      background: var(--surface-tint);
+      color: var(--ink);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .profile-btn:hover {
+      background: var(--divider);
+    }
+
+    .quote-btn {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .quote-btn:hover {
+      background: #d7e4dd;
+    }
+
+    .quote-btn.selected {
+      background: var(--earth-sage);
+      color: #fff;
+    }
+
+    .book-btn {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .book-btn:hover {
+      background: var(--forest-hover);
+    }
+
+    /* Booking & Availability Box */
+    .booking-panel {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-subcard);
+      padding: 24px;
+      margin-top: 28px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .schedule-timeline-box {
+      background: var(--surface);
+      border-radius: var(--radius-subcard);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      font-size: 0.85rem;
+    }
+
+    .slot-item {
+      padding: 9px 12px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border-left: 4px solid var(--earth-terracotta);
+      background: var(--surface-tint);
+      font-size: 0.8rem;
+    }
+
+    .slot-item.confirmed {
+      border-left-color: var(--forest);
+      background: var(--forest-soft);
+    }
+
+    .status-result-box {
+      padding: 12px 14px;
+      margin: 14px 0;
+      border-radius: var(--radius-input);
+      font-size: 0.84rem;
+    }
+
+    .status-result-box.available {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .status-result-box.conflict {
+      background: var(--earth-terracotta-soft);
+      color: var(--earth-terracotta);
+    }
+
+    /* Builder Profile Page Styles */
+    .profile-hero {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 22px;
+      align-items: center;
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .profile-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builder-monogram {
+      width: 78px;
+      height: 78px;
+      background: var(--earth-clay);
+      color: #fff;
+      border-radius: 20px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rating-summary-box {
+      border-radius: var(--radius-subcard);
+      background: var(--surface-tint);
+      padding: 16px 22px;
+      text-align: center;
+    }
+
+    .rating-big {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .stars-text {
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      margin: 4px 0;
+    }
+
+    .profile-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 850px) {
+      .profile-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rating-breakdown-card, .projects-card {
+      background: var(--surface-tint);
+      border-radius: var(--radius-subcard);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 36px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--forest);
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-subcard);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(38, 41, 38, 0.02);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 10px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .review-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .review-body {
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .review-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+
+    .review-tag {
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .add-review-box {
+      background: var(--surface-tint);
+      border-radius: var(--radius-subcard);
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
+  <div class="container">
     <header>
-        <h1>Welcome to My Website</h1>
-        <p>Hosted for free using GitHub Pages</p>
+      <div>
+        <div class="brand-title" onclick="goHome()">yakaIkaya</div>
+        <div class="brand-subtitle">House Plans, Regional Hardware BOQ & Verified Builders (ZAR)</div>
+      </div>
+      <div class="header-meta">
+        <div>Standard: <strong>SANS 10400 / NHBRC</strong></div>
+        <div>Scheduling: <strong>SA Working Days</strong> (Excl. Weekends & Public Holidays)</div>
+      </div>
     </header>
 
-    <main>
-        <h2>About Me</h2>
-        <p>This is my first website hosted on GitHub Pages.</p>
-    </main>
+    <!-- 1. LIST VIEW -->
+    <section id="listView">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="bedFilter">Bedrooms</label>
+          <select id="bedFilter">
+            <option value="all">All Sizes</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+            <option value="4">4 Bedrooms</option>
+          </select>
 
+          <label for="roofFilter">Roof Style</label>
+          <select id="roofFilter">
+            <option value="all">All Roof Styles</option>
+            <option value="hip">Multi-Hip Tile Roof</option>
+            <option value="gable">Gable / Mono-Pitch IBR</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="searchInput">Search</label>
+          <input type="text" id="searchInput" placeholder="e.g. Double garage, veranda..." />
+        </div>
+      </div>
+
+      <div id="plansGrid" class="plans-grid"></div>
+    </section>
+
+    <!-- 2. PLAN DETAILS VIEW -->
+    <section id="detailsView" class="hidden">
+      <div class="details-header-bar">
+        <button class="btn btn-outline" id="backToListBtn">&larr; Back to all house plans</button>
+        <div style="font-size: 0.85rem; color: var(--muted);" id="selectedBuilderBanner">
+          Select a builder below to apply their labour rate to the total estimate.
+        </div>
+      </div>
+
+      <div class="details-panel" id="detailsContent"></div>
+    </section>
+
+    <!-- 3. BUILDER PROFILE VIEW -->
+    <section id="builderProfileView" class="hidden">
+      <div class="details-header-bar">
+        <button class="btn btn-outline" id="backFromProfileBtn">&larr; Back to plan details</button>
+        <div style="font-size: 0.82rem; font-weight: 600; color: var(--forest);">
+          Verified Contractor Dossier & Audit Log
+        </div>
+      </div>
+
+      <div class="details-panel" id="builderProfileContent"></div>
+    </section>
+  </div>
+
+  <script>
+    // South African Public Holidays (2026–2027) for Working-Day End Date Calculation
+    const saPublicHolidays = new Set([
+      "2026-01-01", "2026-03-21", "2026-04-03", "2026-04-06", "2026-04-27",
+      "2026-05-01", "2026-06-16", "2026-08-09", "2026-08-10", "2026-09-24",
+      "2026-12-16", "2026-12-25", "2026-12-26",
+      "2027-01-01", "2027-03-21", "2027-03-22", "2027-03-26", "2027-03-29",
+      "2027-04-27", "2027-05-01", "2027-06-16", "2027-08-09", "2027-09-24",
+      "2027-12-16", "2027-12-25", "2027-12-27"
+    ]);
+
+    function addWorkingDays(startDateStr, workingDays) {
+      const [y, m, d] = startDateStr.split("-").map(Number);
+      let current = new Date(y, m - 1, d);
+      let added = 0;
+
+      while (isNonWorkingDay(current)) {
+        current.setDate(current.getDate() + 1);
+      }
+      const effectiveStart = new Date(current);
+
+      while (added < workingDays - 1) {
+        current.setDate(current.getDate() + 1);
+        if (!isNonWorkingDay(current)) {
+          added++;
+        }
+      }
+      return {
+        effectiveStartStr: toIsoDate(effectiveStart),
+        endDateStr: toIsoDate(current)
+      };
+    }
+
+    function isNonWorkingDay(dateObj) {
+      const day = dateObj.getDay();
+      if (day === 0 || day === 6) return true;
+      return saPublicHolidays.has(toIsoDate(dateObj));
+    }
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(isoStr) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("en-ZA", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function rangesOverlap(startA, endA, startB, endB) {
+      return startA <= endB && endA >= startB;
+    }
+
+    // Swatch color mapper by material priceGroup
+    const priceGroupSwatches = {
+      concrete: "#91a296",
+      masonry: "#7f573d",
+      timber: "#d2c5aa",
+      roofing: "#264836",
+      finishes: "#b5aca0"
+    };
+
+    // Regional Hardware Store Catalogue & Pricing Multipliers
+    const regionalHardwareStores = {
+      "Eastern Cape": {
+        "Qumbu": [
+          {
+            id: "EC-QMB-MALINGE",
+            name: "Malinge Hardware & Building Supplies (Qumbu)",
+            chain: "Malinge Hardware",
+            branch: "N2 Main Road, Qumbu",
+            deliveryNote: "Free crane truck delivery within 15 km of Qumbu CBD",
+            multipliers: { concrete: 1.06, masonry: 0.96, timber: 0.98, roofing: 1.03, finishes: 1.05 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 114,
+              "Clay Stock Bricks (NFP) — External & Internal Walls": 2.85,
+              "Clay Stock Bricks (NFP)": 2.85,
+              "Building Sand & Plaster Sand (Delivered)": 390,
+              "Building & Plaster Sand": 390
+            }
+          },
+          {
+            id: "EC-QMB-CASHBUILD",
+            name: "Cashbuild Qumbu",
+            chain: "Cashbuild",
+            branch: "Aubrey Street, Qumbu",
+            deliveryNote: "Standard local delivery included on bulk pallet orders",
+            multipliers: { concrete: 1.08, masonry: 1.01, timber: 0.99, roofing: 1.01, finishes: 1.02 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 119,
+              "Double Roman Concrete Roof Tiles (Charcoal)": 16.90
+            }
+          },
+          {
+            id: "EC-QMB-BUILDIT",
+            name: "Qumbu Build it",
+            chain: "Build it",
+            branch: "54 Main Street, Qumbu",
+            deliveryNote: "Same-day yard dispatch for timber, cement & roofing",
+            multipliers: { concrete: 1.07, masonry: 1.02, timber: 1.01, roofing: 1.02, finishes: 1.03 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 121
+            }
+          }
+        ],
+        "Mthatha": [
+          {
+            id: "EC-MTH-CASHBUILD",
+            name: "Cashbuild Mthatha (Nelson Mandela Dr)",
+            chain: "Cashbuild",
+            branch: "Nelson Mandela Drive, Mthatha",
+            deliveryNote: "Bulk fleet delivery across OR Tambo District",
+            multipliers: { concrete: 1.04, masonry: 0.99, timber: 0.97, roofing: 1.00, finishes: 1.01 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 116
+            }
+          },
+          {
+            id: "EC-MTH-BUILDERS",
+            name: "Builders Warehouse Mthatha",
+            chain: "Builders",
+            branch: "BT Ngebs City Precinct, Mthatha",
+            deliveryNote: "Trade contractor account discounts & full MEP/glazing stock",
+            multipliers: { concrete: 1.05, masonry: 1.04, timber: 1.02, roofing: 1.03, finishes: 0.97 },
+            overrides: {
+              "Bronze Aluminium Windows & Sliding Doors (SANS 613)": 65900,
+              "Double Roll-Up Garage Door (4880 × 2135mm) + Motor": 18200
+            }
+          },
+          {
+            id: "EC-MTH-BUILDIT",
+            name: "Mthatha Build it Plus",
+            chain: "Build it",
+            branch: "Sutherland Street, Mthatha",
+            deliveryNote: "Dedicated roof truss & brick yard",
+            multipliers: { concrete: 1.04, masonry: 1.00, timber: 0.99, roofing: 1.01, finishes: 1.02 },
+            overrides: {}
+          }
+        ],
+        "East London": [
+          {
+            id: "EC-EL-BUILDERS",
+            name: "Builders Warehouse East London",
+            chain: "Builders",
+            branch: "Beacon Bay Retail Park, East London",
+            deliveryNote: "Note: H3 coastal timber treatment recommended for EL builds",
+            multipliers: { concrete: 1.02, masonry: 1.02, timber: 1.04, roofing: 1.01, finishes: 0.96 },
+            overrides: {}
+          },
+          {
+            id: "EC-EL-CASHBUILD",
+            name: "Cashbuild East London (Mdantsane / Amalinda)",
+            chain: "Cashbuild",
+            branch: "Amalinda Main Road, East London",
+            deliveryNote: "Competitive brick & cement pallet pricing",
+            multipliers: { concrete: 1.02, masonry: 0.98, timber: 1.02, roofing: 0.99, finishes: 1.00 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 115
+            }
+          }
+        ]
+      },
+      "Gauteng": {
+        "Midrand": [
+          {
+            id: "GP-MID-BUILDERS",
+            name: "Builders Warehouse Waterfall / Midrand",
+            chain: "Builders",
+            branch: "Waterfall Corner / Old Pretoria Rd, Midrand",
+            deliveryNote: "Base Gauteng benchmark pricing; full stock on site",
+            multipliers: { concrete: 1.00, masonry: 1.00, timber: 1.00, roofing: 1.00, finishes: 1.00 },
+            overrides: {}
+          },
+          {
+            id: "GP-MID-CASHBUILD",
+            name: "Cashbuild Ivory Park / Midrand",
+            chain: "Cashbuild",
+            branch: "29th October Ave, Midrand East",
+            deliveryNote: "Lower bulk cement & brick pricing; free local drop-off",
+            multipliers: { concrete: 0.99, masonry: 0.95, timber: 0.96, roofing: 0.97, finishes: 0.98 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 112,
+              "Clay Stock Bricks (NFP) — External & Internal Walls": 2.78,
+              "Clay Stock Bricks (NFP)": 2.78
+            }
+          },
+          {
+            id: "GP-MID-BUILDIT",
+            name: "Midrand Build it (Halfway House)",
+            chain: "Build it",
+            branch: "Moritz Street, Halfway House, Midrand",
+            deliveryNote: "Same-day crane truck offloading for bricks & roof tiles",
+            multipliers: { concrete: 1.00, masonry: 0.97, timber: 0.98, roofing: 0.99, finishes: 1.01 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 115
+            }
+          }
+        ],
+        "Pretoria": [
+          {
+            id: "GP-PTA-BUILDERS",
+            name: "Builders Warehouse Zambezi / Centurion",
+            chain: "Builders",
+            branch: "Sefako Makgatho Drive, Pretoria",
+            deliveryNote: "Full architectural glazing & sanitaryware showroom",
+            multipliers: { concrete: 0.99, masonry: 0.99, timber: 0.99, roofing: 1.00, finishes: 0.98 },
+            overrides: {}
+          },
+          {
+            id: "GP-PTA-CASHBUILD",
+            name: "Cashbuild Mamelodi / Pretoria North",
+            chain: "Cashbuild",
+            branch: "Tsamaya Road, Pretoria",
+            deliveryNote: "Direct factory brick & sand load pricing",
+            multipliers: { concrete: 0.98, masonry: 0.94, timber: 0.96, roofing: 0.97, finishes: 0.99 },
+            overrides: {
+              "42.5N Structural Cement (50kg Bags)": 111,
+              "Building Sand & Plaster Sand (Delivered)": 395,
+              "Building & Plaster Sand": 395
+            }
+          }
+        ],
+        "Johannesburg South": [
+          {
+            id: "GP-JHB-BUILDERS",
+            name: "Builders Warehouse Glenvista",
+            chain: "Builders",
+            branch: "Comaro Road, Johannesburg South",
+            deliveryNote: "Standard Gauteng rate",
+            multipliers: { concrete: 1.00, masonry: 1.00, timber: 1.00, roofing: 1.00, finishes: 0.99 },
+            overrides: {}
+          },
+          {
+            id: "GP-JHB-BUILDIT",
+            name: "Alberton / JHB South Build it",
+            chain: "Build it",
+            branch: "Voortrekker Road, Alberton",
+            deliveryNote: "Competitive Maxi brick & Chromadek IBR sheeting rates",
+            multipliers: { concrete: 0.99, masonry: 0.96, timber: 0.97, roofing: 0.96, finishes: 1.00 },
+            overrides: {
+              "Cement Maxi Bricks (290 × 140 × 90mm)": 4.35,
+              "0.5mm Chromadek IBR Roof Sheeting + Sisalation": 176
+            }
+          }
+        ]
+      },
+      "KwaZulu-Natal": {
+        "Durban": [
+          {
+            id: "KZN-DBN-BUILDERS",
+            name: "Builders Warehouse Springfield Park",
+            chain: "Builders",
+            branch: "Umgeni Road, Durban",
+            deliveryNote: "Includes CCA H3 coastal-treated timber pricing",
+            multipliers: { concrete: 1.03, masonry: 1.03, timber: 1.06, roofing: 1.02, finishes: 0.98 },
+            overrides: {}
+          },
+          {
+            id: "KZN-DBN-BUILDIT",
+            name: "Pinetown / Durban Build it",
+            chain: "Build it",
+            branch: "Old Main Road, Pinetown",
+            deliveryNote: "Local quarry sand & block pricing",
+            multipliers: { concrete: 1.02, masonry: 0.99, timber: 1.04, roofing: 1.01, finishes: 1.00 },
+            overrides: {}
+          }
+        ],
+        "Pietermaritzburg": [
+          {
+            id: "KZN-PMB-CASHBUILD",
+            name: "Cashbuild Pietermaritzburg",
+            chain: "Cashbuild",
+            branch: "Church Street, Pietermaritzburg",
+            deliveryNote: "Direct Midlands timber mill pricing",
+            multipliers: { concrete: 1.02, masonry: 0.98, timber: 0.93, roofing: 1.00, finishes: 1.01 },
+            overrides: {}
+          }
+        ]
+      }
+    };
+
+    // Verified Builders Directory
+    const buildersDirectory = {
+      "B-01": {
+        id: "B-01",
+        monogram: "KS",
+        name: "Khumalo & Sons Civil Builders",
+        reg: "NHBRC #40019284 · CIDB 3GB",
+        yearsActive: 14,
+        location: "Midrand & Johannesburg North",
+        serviceAreas: ["Midrand", "Fourways", "Centurion", "Mthatha", "Qumbu"],
+        phone: "011 468 2910",
+        whatsapp: "27825541902",
+        whatsappDisplay: "+27 82 554 1902",
+        email: "tenders@khumalocivil.co.za",
+        rating: 4.9,
+        reviewCount: 28,
+        onTimeRate: "96%",
+        budgetAccuracy: "98%",
+        teamSize: "12 artisans & general workers",
+        bio: "Family-owned residential and civil contractor specialising in multi-hip concrete tile homesteads, reinforced strip foundations, and full turnkey handovers with NHBRC structural compliance.",
+        bookedSlots: [
+          { start: "2027-01-11", end: "2027-03-19", project: "YK-305 Build (Fourways)", status: "Booked" }
+        ],
+        subRatings: {
+          workmanship: 4.9,
+          timeliness: 4.8,
+          costControl: 4.9,
+          communication: 4.9
+        },
+        pastBuilds: [
+          { planCode: "YK-402", suburb: "Carlswald North, Midrand", year: 2026, actualDays: 92, finalCost: "R 1,385,000" },
+          { planCode: "YK-402", suburb: "Waterfall Country Village", year: 2025, actualDays: 96, finalCost: "R 1,410,000" },
+          { planCode: "YK-305", suburb: "Kyalami Hills", year: 2025, actualDays: 64, finalCost: "R 782,000" }
+        ],
+        reviews: [
+          {
+            author: "Sipho & Naledi Mokoena",
+            location: "Carlswald, Midrand",
+            date: "October 2026",
+            planBuilt: "YK-402 (280 m²)",
+            rating: 5,
+            comment: "Bongani and his roofing carpenter nailed the complex multi-hip trusses on the first inspection. Zero material theft on site and our engineer signed off the 25 MPa slab without a single snag.",
+            tags: ["Clean Roof Framing", "On-Budget", "NHBRC Passed First Time"]
+          },
+          {
+            author: "Thabo Dlamini",
+            location: "Centurion",
+            date: "July 2026",
+            planBuilt: "YK-402 (280 m²)",
+            rating: 5,
+            comment: "Finished 3 days ahead of the 95-day schedule. Weekly progress photos and exact cement/brick reconciliation every Friday made managing stage payments stress-free.",
+            tags: ["Weekly Reporting", "Ahead of Schedule"]
+          }
+        ]
+      },
+      "B-02": {
+        id: "B-02",
+        monogram: "MR",
+        name: "Mthatha Ridge Construction",
+        reg: "NHBRC #30088412 · CIDB 2GB",
+        yearsActive: 11,
+        location: "Qumbu, Mthatha & East London",
+        serviceAreas: ["Qumbu", "Mthatha", "Tsolo", "Maclear", "East London"],
+        phone: "047 531 0844",
+        whatsapp: "27738814420",
+        whatsappDisplay: "+27 73 881 4420",
+        email: "quotes@mthatharidge.co.za",
+        rating: 4.8,
+        reviewCount: 19,
+        onTimeRate: "93%",
+        budgetAccuracy: "97%",
+        teamSize: "10 artisans & general workers",
+        bio: "Eastern Cape residential builder experienced with rural N2 corridor builds, sloped cut-and-fill foundation plinths, septic/soakaway systems, and rainwater harvesting infrastructure.",
+        bookedSlots: [
+          { start: "2027-04-05", end: "2027-07-16", project: "YK-402 Homestead (Tsolo)", status: "Booked" }
+        ],
+        subRatings: {
+          workmanship: 4.8,
+          timeliness: 4.6,
+          costControl: 4.9,
+          communication: 4.8
+        },
+        pastBuilds: [
+          { planCode: "YK-402", suburb: "Qumbu (N2 Corridor)", year: 2026, actualDays: 108, finalCost: "R 1,310,000" },
+          { planCode: "YK-305", suburb: "Southernwood, Mthatha", year: 2025, actualDays: 70, finalCost: "R 745,000" },
+          { planCode: "YK-402", suburb: "Beacon Bay, East London", year: 2025, actualDays: 112, finalCost: "R 1,340,000" }
+        ],
+        reviews: [
+          {
+            author: "Luyanda Ndlovu",
+            location: "Qumbu, Eastern Cape",
+            date: "November 2026",
+            planBuilt: "YK-402 (280 m²)",
+            rating: 5,
+            comment: "Built our rural homestead along the N2 without us having to relocate from Joburg. They handled bulk brick deliveries from Malinge Hardware, water bowser hire for curing concrete, and CCA-treated timber installation reliably.",
+            tags: ["Rural Logistics Expert", "Remote Build Friendly", "Fair Labour Rate"]
+          },
+          {
+            author: "Zukiswa Mthembu",
+            location: "Mthatha",
+            date: "August 2026",
+            planBuilt: "YK-305 (165 m²)",
+            rating: 4.5,
+            comment: "Strong foundation work on sloped ground and tidy concrete apron around the house. Heavy spring rains cost us 4 days, otherwise right on target.",
+            tags: ["Sloped Site Specialist", "Tidy Finish"]
+          }
+        ]
+      },
+      "B-03": {
+        id: "B-03",
+        monogram: "VB",
+        name: "Vuka Built Projects (Pty) Ltd",
+        reg: "NHBRC #40055109 · CIDB 4GB",
+        yearsActive: 16,
+        location: "Gauteng & North West",
+        serviceAreas: ["Johannesburg", "Pretoria", "Sandton", "Hartbeespoort", "Rustenburg"],
+        phone: "010 590 7721",
+        whatsapp: "27834029918",
+        whatsappDisplay: "+27 83 402 9918",
+        email: "projects@vukabuilt.co.za",
+        rating: 4.7,
+        reviewCount: 34,
+        onTimeRate: "98%",
+        budgetAccuracy: "94%",
+        teamSize: "16 artisans (2 parallel bricklaying teams)",
+        bio: "High-capacity turnkey residential contractor running dual masonry teams and a dedicated master roof carpenter for rapid completion of large double-garage homes.",
+        bookedSlots: [
+          { start: "2027-01-18", end: "2027-05-14", project: "Double-Storey Cluster (Sandton)", status: "Booked" }
+        ],
+        subRatings: {
+          workmanship: 4.8,
+          timeliness: 4.9,
+          costControl: 4.5,
+          communication: 4.7
+        },
+        pastBuilds: [
+          { planCode: "YK-402", suburb: "Sunninghill, Sandton", year: 2026, actualDays: 80, finalCost: "R 1,455,000" },
+          { planCode: "YK-402", suburb: "Silver Lakes, Pretoria", year: 2025, actualDays: 84, finalCost: "R 1,440,000" }
+        ],
+        reviews: [
+          {
+            author: "Kagiso & Lerato Sithole",
+            location: "Sunninghill",
+            date: "September 2026",
+            planBuilt: "YK-402 (280 m²)",
+            rating: 5,
+            comment: "If speed matters, Vuka Built is unmatched. Having two bricklaying teams meant wall-plate height was reached in under 3 weeks. Slightly higher m² rate, worth every cent.",
+            tags: ["Fast-Track Crew", "Master Roof Carpenter"]
+          }
+        ]
+      },
+      "B-04": {
+        id: "B-04",
+        monogram: "NH",
+        name: "Ndlovu Home Craft Construction",
+        reg: "NHBRC #40071230 · CIDB 2GB",
+        yearsActive: 9,
+        location: "Pretoria, Midrand & Tembisa",
+        serviceAreas: ["Midrand", "Tembisa", "Centurion", "Pretoria North", "Kempton Park"],
+        phone: "012 341 9082",
+        whatsapp: "27793126654",
+        whatsappDisplay: "+27 79 312 6654",
+        email: "info@ndlovuhomecraft.co.za",
+        rating: 4.9,
+        reviewCount: 23,
+        onTimeRate: "95%",
+        budgetAccuracy: "99%",
+        teamSize: "9 artisans & general workers",
+        bio: "Precision 2- and 3-bedroom residential builder known for strict material waste control, laser-level floor screeds, and crisp internal skim plaster finishes.",
+        bookedSlots: [
+          { start: "2027-02-01", end: "2027-03-22", project: "YK-201 Cottage (Tembisa)", status: "Booked" }
+        ],
+        subRatings: {
+          workmanship: 4.9,
+          timeliness: 4.8,
+          costControl: 5.0,
+          communication: 4.9
+        },
+        pastBuilds: [
+          { planCode: "YK-305", suburb: "Noordwyk, Midrand", year: 2026, actualDays: 63, finalCost: "R 768,000" },
+          { planCode: "YK-201", suburb: "Tembisa Ext 10", year: 2026, actualDays: 34, finalCost: "R 342,000" }
+        ],
+        reviews: [
+          {
+            author: "Palesa Mahlangu",
+            location: "Noordwyk, Midrand",
+            date: "October 2026",
+            planBuilt: "YK-305 (165 m²)",
+            rating: 5,
+            comment: "We bought all materials ourselves using the BOQ and hired Ndlovu for labour. We actually had 600 stock bricks and 12 bags of cement left over because their wastage control is so disciplined.",
+            tags: ["Zero Material Waste", "Labour-Only Friendly", "Crisp Tiling"]
+          }
+        ]
+      },
+      "B-05": {
+        id: "B-05",
+        monogram: "SM",
+        name: "Siyakha Modular & Masonry",
+        reg: "NHBRC #40090112 · CIDB 1GB",
+        yearsActive: 7,
+        location: "Johannesburg South, Ekurhuleni & Midrand",
+        serviceAreas: ["Johannesburg South", "Alberton", "Germiston", "Midrand", "Soweto"],
+        phone: "011 867 3319",
+        whatsapp: "27719942108",
+        whatsappDisplay: "+27 71 994 2108",
+        email: "build@siyakhamasonry.co.za",
+        rating: 4.8,
+        reviewCount: 31,
+        onTimeRate: "97%",
+        budgetAccuracy: "98%",
+        teamSize: "7 artisans & general workers",
+        bio: "Focused on high-ROI rental cottages, secondary dwellings, and compact starter homes using Maxi bricks and long-span Chromadek IBR roof systems.",
+        bookedSlots: [],
+        subRatings: {
+          workmanship: 4.8,
+          timeliness: 4.9,
+          costControl: 4.8,
+          communication: 4.7
+        },
+        pastBuilds: [
+          { planCode: "YK-201", suburb: "Mondeor, JHB South", year: 2026, actualDays: 36, finalCost: "R 335,000" },
+          { planCode: "YK-201", suburb: "Alberton North", year: 2026, actualDays: 38, finalCost: "R 339,500" }
+        ],
+        reviews: [
+          {
+            author: "Jabulani Nkosi",
+            location: "Mondeor",
+            date: "November 2026",
+            planBuilt: "YK-201 (92 m²)",
+            rating: 5,
+            comment: "Completed my 2-bedroom rental cottage in just over 5 weeks. Tenants moved in the following Monday. Neat Chromadek roof flashing with zero leaks during December thunderstorms.",
+            tags: ["5-Week Turnaround", "Rental Cottage Pro", "Leak-Free IBR Roof"]
+          }
+        ]
+      }
+    };
+
+    const housePlans = [
+     {
+    id: "PLAN-2B-068",
+    label: "2-Bed Starter Cottage (Rectangle + Front Stoep)",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="65" y="30" width="190" height="110" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="125" y="140" width="70" height="14" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="150" y1="30" x2="150" y2="140" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="65" y1="85" x2="150" y2="85" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="150" y1="75" x2="255" y2="75" stroke="#91a296" stroke-width="1.4"/>
+        <text x="107" y="60" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 1</text>
+        <text x="107" y="115" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 2</text>
+        <text x="202" y="55" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">KITCHEN / BATH</text>
+        <text x="202" y="110" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">OPEN LIVING</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 2. 2-Bedroom L-Shape Townhouse with Single Garage (95 m²)
+  {
+    id: "PLAN-2B-095",
+    label: "2-Bed L-Shape + Single Garage",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <path d="M55,30 H255 V145 H175 V105 H55 Z" fill="#ffffff" stroke="#264836" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="65" y="105" width="105" height="22" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="145" y1="30" x2="145" y2="105" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="55" y1="68" x2="145" y2="68" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="175" y1="85" x2="255" y2="85" stroke="#91a296" stroke-width="1.4"/>
+        <text x="100" y="52" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER BED</text>
+        <text x="100" y="90" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 + BATH</text>
+        <text x="200" y="60" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LIVING / KITCHEN</text>
+        <text x="215" y="120" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">1x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 3. 3-Bedroom Classic Suburban Gable (128 m²)
+  {
+    id: "PLAN-3B-128",
+    label: "3-Bed Suburban Gable + Covered Patio",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="40" y="32" width="240" height="112" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="130" y="144" width="80" height="14" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="120" y1="32" x2="120" y2="144" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="40" y1="70" x2="120" y2="70" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="40" y1="108" x2="120" y2="108" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="215" y1="32" x2="215" y2="144" stroke="#91a296" stroke-width="1.4"/>
+        <text x="80" y="54" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER SUITE</text>
+        <text x="80" y="92" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 2</text>
+        <text x="80" y="129" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 3</text>
+        <text x="168" y="90" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LOUNGE / DINING</text>
+        <text x="247" y="90" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">1x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 4. 3-Bedroom Split-Wing Family Home (155 m²)
+  {
+    id: "PLAN-3B-155",
+    label: "3-Bed Split-Wing + Double Garage",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="28" y="38" width="76" height="104" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="104" y="25" width="96" height="122" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="200" y="38" width="92" height="104" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="122" y="147" width="60" height="13" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="28" y1="90" x2="104" y2="90" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="200" y1="88" x2="292" y2="88" stroke="#91a296" stroke-width="1.4"/>
+        <text x="66" y="66" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 2</text>
+        <text x="66" y="118" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 3</text>
+        <text x="152" y="88" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">CENTRAL LIVING</text>
+        <text x="246" y="65" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER SUITE</text>
+        <text x="246" y="118" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 5. 3-Bedroom U-Shaped Courtyard Villa (185 m²)
+  {
+    id: "PLAN-3B-185",
+    label: "3-Bed U-Shaped Courtyard Villa",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <path d="M35,28 H285 V150 H210 V82 H110 V150 H35 Z" fill="#ffffff" stroke="#264836" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="114" y="85" width="92" height="58" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="35" y1="88" x2="110" y2="88" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="210" y1="92" x2="285" y2="92" stroke="#91a296" stroke-width="1.4"/>
+        <text x="160" y="56" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">OPEN-PLAN PAVILION</text>
+        <text x="160" y="117" font-family="-apple-system, sans-serif" font-size="7" fill="#7f573d" text-anchor="middle" font-weight="700">COURTYARD DECK</text>
+        <text x="72" y="62" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+        <text x="72" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="247" y="124" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 6. 3-Bedroom Karoo Veranda Farmhouse (195 m²)
+  {
+    id: "PLAN-3B-195",
+    label: "3-Bed Karoo Wrap-Around Veranda",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="35" y="18" width="250" height="144" rx="8" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="52" y="34" width="216" height="112" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <line x1="122" y1="34" x2="122" y2="146" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="198" y1="34" x2="198" y2="146" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="52" y1="90" x2="122" y2="90" stroke="#91a296" stroke-width="1.4"/>
+        <text x="87" y="64" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2</text>
+        <text x="87" y="120" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 3</text>
+        <text x="160" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">FARM KITCHEN & LIVING</text>
+        <text x="233" y="92" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER SUITE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 7. 3-Bedroom Narrow-Lot Tandem Garage Home (142 m²)
+  {
+    id: "PLAN-3B-142",
+    label: "3-Bed Narrow-Stand Linear Plan",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="85" y="14" width="150" height="152" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="235" y="55" width="16" height="55" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="85" y1="62" x2="235" y2="62" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="85" y1="112" x2="235" y2="112" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="160" y1="14" x2="160" y2="62" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="152" y1="112" x2="152" y2="166" stroke="#91a296" stroke-width="1.4"/>
+        <text x="122" y="40" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+        <text x="197" y="40" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="160" y="90" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LIVING / DINING</text>
+        <text x="118" y="142" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">KITCHEN</text>
+        <text x="193" y="142" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 8. 4-Bedroom H-Plan Estate Homestead (245 m²)
+  {
+    id: "PLAN-4B-245",
+    label: "4-Bed H-Plan Estate + Dual Patios",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <path d="M30,24 H102 V62 H218 V24 H290 V156 H218 V118 H102 V156 H30 Z" fill="#ffffff" stroke="#264836" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="110" y="26" width="100" height="32" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="110" y="122" width="100" height="32" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="30" y1="90" x2="102" y2="90" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="218" y1="90" x2="290" y2="90" stroke="#91a296" stroke-width="1.4"/>
+        <text x="160" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">GREAT ROOM</text>
+        <text x="66" y="60" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="66" y="125" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 4 / STUDY</text>
+        <text x="254" y="60" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER SUITE</text>
+        <text x="254" y="125" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 9. 4-Bedroom Double-Storey Contemporary Villa (310 m²)
+  {
+    id: "PLAN-4B-310",
+    label: "4-Bed Double-Storey (Ground + Upper Levels)",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="22" y="34" width="128" height="114" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="42" y="148" width="88" height="13" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="22" y1="92" x2="150" y2="92" stroke="#91a296" stroke-width="1.4"/>
+        <text x="86" y="24" font-family="-apple-system, sans-serif" font-size="7" fill="#264836" text-anchor="middle" font-weight="700">GROUND FLOOR</text>
+        <text x="86" y="66" font-family="-apple-system, sans-serif" font-size="7.5" fill="#264836" text-anchor="middle" font-weight="700">LIVING / KITCHEN</text>
+        <text x="86" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE + GUEST</text>
+
+        <rect x="170" y="34" width="128" height="114" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="190" y="148" width="88" height="11" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="234" y1="34" x2="234" y2="148" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="170" y1="92" x2="234" y2="92" stroke="#91a296" stroke-width="1.4"/>
+        <text x="234" y="24" font-family="-apple-system, sans-serif" font-size="7" fill="#264836" text-anchor="middle" font-weight="700">FIRST FLOOR</text>
+        <text x="202" y="66" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2</text>
+        <text x="202" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 3</text>
+        <text x="266" y="92" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 10. 4-Bedroom Golf Estate Pavilion with Pool Deck (340 m²)
+  {
+    id: "PLAN-4B-340",
+    label: "4-Bed Golf Estate + Pool & Braai Entertainment",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <path d="M24,26 H296 V142 H214 V94 H106 V142 H24 Z" fill="#ffffff" stroke="#264836" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="112" y="98" width="96" height="24" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="122" y="128" width="76" height="26" rx="4" fill="#dcebe4" stroke="#264836" stroke-width="1.2"/>
+        <line x1="106" y1="26" x2="106" y2="94" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="214" y1="26" x2="214" y2="94" stroke="#91a296" stroke-width="1.4"/>
+        <text x="160" y="62" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LIVING / BRAAI ROOM</text>
+        <text x="160" y="144" font-family="-apple-system, sans-serif" font-size="6.5" fill="#264836" text-anchor="middle" font-weight="700">LAP POOL</text>
+        <text x="65" y="84" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">3 BED WING</text>
+        <text x="255" y="84" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER & GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 11. 4-Bedroom Triple-Garage Motor-Court Residence (325 m²)
+  {
+    id: "PLAN-4B-325",
+    label: "4-Bed Motor-Court + 3-Car Garage",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="24" y="28" width="176" height="124" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="200" y="52" width="96" height="100" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="54" y="14" width="110" height="14" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="96" y1="28" x2="96" y2="152" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="24" y1="70" x2="96" y2="70" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="24" y1="112" x2="96" y2="112" stroke="#91a296" stroke-width="1.4"/>
+        <text x="60" y="52" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+        <text x="60" y="94" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="60" y="135" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 4 / STUDY</text>
+        <text x="148" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">OPEN LIVING</text>
+        <text x="248" y="104" font-family="-apple-system, sans-serif" font-size="7.5" fill="#767873" text-anchor="middle" font-weight="600">3x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 12. 5-Bedroom Dual-Wing Manor (385 m²)
+  {
+    id: "PLAN-5B-385",
+    label: "5-Bed Dual-Wing Manor + Staff Quarters",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="18" y="30" width="84" height="122" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="102" y="22" width="106" height="136" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="208" y="30" width="94" height="122" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="115" y="158" width="80" height="12" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="18" y1="72" x2="102" y2="72" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="18" y1="112" x2="102" y2="112" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="208" y1="86" x2="302" y2="86" stroke="#91a296" stroke-width="1.4"/>
+        <text x="60" y="54" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="60" y="95" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 4 & 5</text>
+        <text x="60" y="135" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">STAFF SUITE</text>
+        <text x="155" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LIVING / DINING</text>
+        <text x="255" y="60" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER SUITE</text>
+        <text x="255" y="120" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">3x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 13. 5-Bedroom Double-Storey Luxury Residence (420 m²)
+  {
+    id: "PLAN-5B-420",
+    label: "5-Bed Double-Storey Luxury + Pajama Lounge",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="20" y="34" width="132" height="116" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="44" y="150" width="84" height="12" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="20" y1="88" x2="152" y2="88" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="92" y1="88" x2="92" y2="150" stroke="#91a296" stroke-width="1.4"/>
+        <text x="86" y="24" font-family="-apple-system, sans-serif" font-size="7" fill="#264836" text-anchor="middle" font-weight="700">GROUND LEVEL</text>
+        <text x="86" y="64" font-family="-apple-system, sans-serif" font-size="7.5" fill="#264836" text-anchor="middle" font-weight="700">ENTERTAINMENT CORE</text>
+        <text x="56" y="122" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">GUEST SUITE</text>
+        <text x="122" y="122" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">3x GARAGE</text>
+
+        <rect x="168" y="34" width="132" height="116" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="192" y="150" width="84" height="10" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="234" y1="34" x2="234" y2="150" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="168" y1="92" x2="300" y2="92" stroke="#91a296" stroke-width="1.4"/>
+        <text x="234" y="24" font-family="-apple-system, sans-serif" font-size="7" fill="#264836" text-anchor="middle" font-weight="700">UPPER LEVEL</text>
+        <text x="201" y="66" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="201" y="124" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">PAJAMA LOUNGE</text>
+        <text x="267" y="66" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 4</text>
+        <text x="267" y="124" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 14. 2-Bedroom A-Frame / Bushveld Timber Chalet (84 m²)
+  {
+    id: "PLAN-2B-084",
+    label: "2-Bed Bushveld Chalet + Wrap Timber Deck",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="65" y="112" width="190" height="36" rx="6" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="78" y="30" width="164" height="92" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <line x1="132" y1="30" x2="132" y2="122" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="78" y1="76" x2="132" y2="76" stroke="#91a296" stroke-width="1.4"/>
+        <text x="105" y="56" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 1</text>
+        <text x="105" y="102" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2</text>
+        <text x="187" y="78" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LODGE LIVING</text>
+        <text x="160" y="138" font-family="-apple-system, sans-serif" font-size="7" fill="#7f573d" text-anchor="middle" font-weight="700">VIEWING DECK & BOMA</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 15. 3-Bedroom Cantilevered Coastal Glass House (230 m²)
+  {
+    id: "PLAN-3B-230",
+    label: "3-Bed Coastal Cantilever + Sea-View Terrace",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="35" y="18" width="250" height="22" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="35" y="40" width="250" height="65" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="75" y="105" width="170" height="52" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <line x1="115" y1="40" x2="115" y2="105" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="205" y1="40" x2="205" y2="105" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="160" y1="105" x2="160" y2="157" stroke="#91a296" stroke-width="1.4"/>
+        <text x="160" y="32" font-family="-apple-system, sans-serif" font-size="6.5" fill="#7f573d" text-anchor="middle" font-weight="700">OCEANFRONT BALCONY</text>
+        <text x="75" y="75" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+        <text x="160" y="75" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">GLASS LIVING</text>
+        <text x="245" y="75" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="118" y="134" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">KITCHEN / SCULLERY</text>
+        <text x="202" y="134" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 16. 3-Bedroom Barn-Style Modern Farmhouse (215 m²)
+  {
+    id: "PLAN-3B-215",
+    label: "3-Bed Modern Barn + Breezeway Garage",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="26" y="42" width="174" height="96" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="200" y="72" width="24" height="36" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="224" y="48" width="70" height="84" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="108" y="138" width="78" height="14" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="94" y1="42" x2="94" y2="138" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="26" y1="90" x2="94" y2="90" stroke="#91a296" stroke-width="1.4"/>
+        <text x="60" y="69" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER</text>
+        <text x="60" y="117" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="147" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">BARN GREAT HALL</text>
+        <text x="259" y="93" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 17. 4-Bedroom Multi-Generational Home with Attached Granny Flat (295 m²)
+  {
+    id: "PLAN-4B-295",
+    label: "4-Bed Main House + Self-Contained 1-Bed Flatlet",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="20" y="30" width="195" height="118" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="222" y="42" width="78" height="106" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="92" y="148" width="72" height="13" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="84" y1="30" x2="84" y2="148" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="162" y1="30" x2="162" y2="148" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="222" y1="95" x2="300" y2="95" stroke="#91a296" stroke-width="1.4"/>
+        <text x="52" y="92" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">3 BEDROOMS</text>
+        <text x="123" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">MAIN LIVING</text>
+        <text x="188" y="92" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">GARAGE</text>
+        <text x="261" y="70" font-family="-apple-system, sans-serif" font-size="6.5" fill="#264836" text-anchor="middle" font-weight="700">FLAT LIVING</text>
+        <text x="261" y="124" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">FLAT BED 4</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 18. 1-Bedroom Studio / Garden Cottage Flatlet (48 m²)
+  {
+    id: "PLAN-1B-048",
+    label: "1-Bed Garden Cottage / Rental Studio",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="85" y="34" width="150" height="104" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="155" y="138" width="65" height="14" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="148" y1="34" x2="148" y2="138" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="85" y1="96" x2="148" y2="96" stroke="#91a296" stroke-width="1.4"/>
+        <text x="116" y="68" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM</text>
+        <text x="116" y="120" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">BATH</text>
+        <text x="191" y="88" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">STUDIO LIVING</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 19. 3-Bedroom Dual-Occupancy Semi-Detached Duplex (2 × 110 m²)
+  {
+    id: "PLAN-3B-220D",
+    label: "Dual-Key Semi-Detached Duplex (Unit A + Unit B)",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="32" y="30" width="128" height="118" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="160" y="30" width="128" height="118" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <line x1="160" y1="30" x2="160" y2="148" stroke="#264836" stroke-width="2.4"/>
+        <rect x="52" y="148" width="52" height="12" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="216" y="148" width="52" height="12" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="32" y1="88" x2="160" y2="88" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="160" y1="88" x2="288" y2="88" stroke="#91a296" stroke-width="1.4"/>
+        <text x="96" y="62" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">UNIT A: 3 BEDS</text>
+        <text x="96" y="120" font-family="-apple-system, sans-serif" font-size="7.5" fill="#264836" text-anchor="middle" font-weight="700">UNIT A LIVING</text>
+        <text x="224" y="62" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">UNIT B: 3 BEDS</text>
+        <text x="224" y="120" font-family="-apple-system, sans-serif" font-size="7.5" fill="#264836" text-anchor="middle" font-weight="700">UNIT B LIVING</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+
+  // 20. 6-Bedroom Grand Country Manor with Motor Courtyard & Pool Wing (490 m²)
+  {
+    id: "PLAN-6B-490",
+    label: "6-Bed Grand Country Manor + Courtyard & Pool Pavilion",
+	code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+    svgDiagram: `
+      <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+        <rect x="18" y="24" width="82" height="132" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="100" y="36" width="120" height="92" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="220" y="24" width="82" height="132" rx="5" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+        <rect x="112" y="18" width="96" height="18" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <rect x="112" y="128" width="96" height="28" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+        <line x1="18" y1="68" x2="100" y2="68" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="18" y1="112" x2="100" y2="112" stroke="#91a296" stroke-width="1.4"/>
+        <line x1="220" y1="84" x2="302" y2="84" stroke="#91a296" stroke-width="1.4"/>
+        <text x="59" y="48" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+        <text x="59" y="92" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">BED 4 & 5</text>
+        <text x="59" y="136" font-family="-apple-system, sans-serif" font-size="6.5" fill="#767873" text-anchor="middle" font-weight="600">GUEST / STAFF</text>
+        <text x="160" y="84" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">GRAND ATRIUM</text>
+        <text x="160" y="145" font-family="-apple-system, sans-serif" font-size="6.5" fill="#7f573d" text-anchor="middle" font-weight="700">POOL & VERANDA</text>
+        <text x="261" y="56" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER WING</text>
+        <text x="261" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">4x GARAGE</text>
+      </svg>
+    `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+  },
+  {
+        id: "PLAN-4B-280",
+        code: "YK-402",
+        name: "Executive 4-Bedroom Multi-Hip Homestead",
+        tag: "Featured Plan",
+        bedrooms: 4,
+        bathrooms: 3.5,
+        garages: 2,
+        areaSqm: 280,
+        footprint: "21.4m × 15.8m",
+        roofCategory: "hip",
+        roofType: "Multi-Hip Concrete Tile Roof (24° Pitch)",
+        wallSpec: "230mm Cavity External / 115mm Internal Stock Brick",
+        foundation: "600 × 250mm Concrete Strip Footing (25 MPa)",
+        description:
+          "Spacious single-storey family residence featuring 4 bedrooms (2 en-suite), central kitchen/dining/lounge core, private study, double garage, and 4 covered verandas.",
+        svgDiagram: `
+          <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="Floor plan schematic">
+            <rect x="20" y="35" width="75" height="110" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+            <rect x="95" y="20" width="95" height="135" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+            <rect x="190" y="35" width="110" height="110" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+            <rect x="115" y="10" width="55" height="10" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+            <rect x="115" y="155" width="55" height="12" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+            <rect x="30" y="145" width="50" height="10" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+            <rect x="235" y="25" width="55" height="10" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+            <line x1="20" y1="88" x2="95" y2="88" stroke="#91a296" stroke-width="1.4"/>
+            <line x1="58" y1="35" x2="58" y2="145" stroke="#91a296" stroke-width="1.4"/>
+            <line x1="190" y1="92" x2="300" y2="92" stroke="#91a296" stroke-width="1.4"/>
+            <line x1="242" y1="92" x2="242" y2="145" stroke="#91a296" stroke-width="1.4"/>
+            <text x="142" y="88" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">LIVING / DINING</text>
+            <text x="271" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">2x GARAGE</text>
+            <text x="57" y="64" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 3 & 4</text>
+            <text x="245" y="66" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER SUITE</text>
+          </svg>
+        `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 25 MPa (Footings & 100mm Surface Bed)", unit: "m³", qty: 58, basePrice: 1750 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh (6m × 2.4m sheets)", unit: "sheets", qty: 24, basePrice: 680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "DPM Under-slab Plastic Sheeting (250 Micron, 30m roll)", unit: "rolls", qty: 4, basePrice: 890 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Clay Stock Bricks (NFP) — External & Internal Walls", unit: "bricks", qty: 34500, basePrice: 2.95 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 340, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building Sand & Plaster Sand (Delivered)", unit: "m³", qty: 68, basePrice: 420 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Brickforce Galvanized Reinforcing (150mm & 75mm, 20m)", unit: "rolls", qty: 48, basePrice: 65 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Prestressed Concrete Lintels (Various spans 1.2m–3.6m)", unit: "units", qty: 36, basePrice: 310 },
+          { category: "3. Roof Timber Frame (SA Pine Grade S5 CCA H2)", priceGroup: "timber", item: "Main Truss Chords (38 × 114mm & 38 × 152mm S5)", unit: "m", qty: 520, basePrice: 44 },
+          { category: "3. Roof Timber Frame (SA Pine Grade S5 CCA H2)", priceGroup: "timber", item: "Hip & Valley Rafters (50 × 228mm S5)", unit: "m", qty: 105, basePrice: 98 },
+          { category: "3. Roof Timber Frame (SA Pine Grade S5 CCA H2)", priceGroup: "timber", item: "Truss Webs, Bracing & Wall Plates (38 × 76mm / 38 × 114mm)", unit: "m", qty: 535, basePrice: 34 },
+          { category: "3. Roof Timber Frame (SA Pine Grade S5 CCA H2)", priceGroup: "timber", item: "Tile Battens & Brandering (38 × 38mm S5)", unit: "m", qty: 1680, basePrice: 18 },
+          { category: "4. Roof Covering & Rainwater", priceGroup: "roofing", item: "Double Roman Concrete Roof Tiles (Charcoal)", unit: "tiles", qty: 3350, basePrice: 16.50 },
+          { category: "4. Roof Covering & Rainwater", priceGroup: "roofing", item: "Ridge & Hip Tiles + Valley Flashing & Undertile Membrane", unit: "lot", qty: 1, basePrice: 24800 },
+          { category: "5. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Bronze Aluminium Windows & Sliding Doors (SANS 613)", unit: "lot", qty: 1, basePrice: 68500 },
+          { category: "5. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Double Roll-Up Garage Door (4880 × 2135mm) + Motor", unit: "set", qty: 1, basePrice: 18900 },
+          { category: "5. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Porcelain Floor Tiles (600×600mm), Adhesive & Grout", unit: "m²", qty: 265, basePrice: 245 },
+          { category: "5. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Plumbing First & Second Fix (3 Baths, Kitchen, Solar Geyser)", unit: "lot", qty: 1, basePrice: 54000 },
+          { category: "5. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Electrical DB Board, Conduit, Wiring, Switches & LED Lights", unit: "lot", qty: 1, basePrice: 46500 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-01",
+            completedCount: 7,
+            labourRatePerSqm: 1650,
+            estimatedDays: 95,
+            notes: "Built 7 multi-hip 4-bed residences in Gauteng and Eastern Cape. Includes full roof erection, plastering, tiling, and CoC sign-offs."
+          },
+          {
+            builderId: "B-02",
+            completedCount: 5,
+            labourRatePerSqm: 1420,
+            estimatedDays: 110,
+            notes: "Experienced with rural site logistics along the N2 corridor, septic/soakaway installations, and cut-and-fill foundation plinths."
+          },
+          {
+            builderId: "B-03",
+            completedCount: 11,
+            labourRatePerSqm: 1820,
+            estimatedDays: 82,
+            notes: "Fast-track turnkey crew with dedicated master carpenter for complex hip-and-valley roof framing."
+          }
+        ]
+      },
+      {
+        id: "PLAN-3B-165",
+        code: "YK-305",
+        name: "Modern 3-Bedroom L-Shape Family Home",
+        tag: "Popular Value",
+        bedrooms: 3,
+        bathrooms: 2,
+        garages: 1,
+        areaSqm: 165,
+        footprint: "16.2m × 12.4m",
+        roofCategory: "hip",
+        roofType: "Hipped Concrete Tile Roof (22° Pitch)",
+        wallSpec: "230mm Cavity External / 115mm Internal Stock Brick",
+        foundation: "600 × 200mm Concrete Strip Footing (25 MPa)",
+        description:
+          "Efficient 3-bedroom layout with open-plan kitchen/lounge, covered patio, main en-suite, and single lock-up garage designed for 400–600 m² stands.",
+        svgDiagram: `
+          <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="3 bedroom floor plan">
+            <rect x="40" y="25" width="140" height="125" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+            <rect x="180" y="65" width="100" height="85" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+            <rect x="180" y="35" width="80" height="30" rx="4" fill="#d2c5aa" stroke="#7f573d" stroke-width="1"/>
+            <line x1="110" y1="25" x2="110" y2="150" stroke="#91a296" stroke-width="1.4"/>
+            <line x1="40" y1="88" x2="110" y2="88" stroke="#91a296" stroke-width="1.4"/>
+            <text x="145" y="88" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">OPEN LIVING</text>
+            <text x="230" y="110" font-family="-apple-system, sans-serif" font-size="8" fill="#767873" text-anchor="middle" font-weight="600">GARAGE</text>
+            <text x="75" y="60" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">MASTER BED</text>
+            <text x="75" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BED 2 & 3</text>
+          </svg>
+        `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 25 MPa", unit: "m³", qty: 34, basePrice: 1750 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 14, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Clay Stock Bricks (NFP)", unit: "bricks", qty: 21500, basePrice: 2.95 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 210, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 42, basePrice: 420 },
+          { category: "3. Roof Timber Frame & Tiles", priceGroup: "timber", item: "Prefabricated SA Pine S5 Hipped Truss System", unit: "lot", qty: 1, basePrice: 46500 },
+          { category: "3. Roof Timber Frame & Tiles", priceGroup: "roofing", item: "Concrete Roof Tiles + Ridges & Underlay", unit: "tiles", qty: 1980, basePrice: 16.50 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Aluminium Windows, Doors & Single Garage Door", unit: "lot", qty: 1, basePrice: 44000 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Floor Tiles, Sanitaryware, Plumbing & Electrical", unit: "lot", qty: 1, basePrice: 78500 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-04",
+            completedCount: 14,
+            labourRatePerSqm: 1520,
+            estimatedDays: 65,
+            notes: "Specialises in 3-bedroom suburban and township infill builds with tight waste control."
+          },
+          {
+            builderId: "B-02",
+            completedCount: 9,
+            labourRatePerSqm: 1380,
+            estimatedDays: 72,
+            notes: "Includes rainwater tank plinths and perimeter apron slab installation."
+          }
+        ]
+      },
+      {
+        id: "PLAN-2B-92",
+        code: "YK-201",
+        name: "Compact 2-Bedroom Starter / Rental Cottage",
+        tag: "High ROI",
+        bedrooms: 2,
+        bathrooms: 1,
+        garages: 0,
+        areaSqm: 92,
+        footprint: "11.5m × 8.0m",
+        roofCategory: "gable",
+        roofType: "Gable 0.5mm Chromadek IBR Roof (15° Pitch)",
+        wallSpec: "230mm External / 115mm Internal Maxi Brick",
+        foundation: "500 × 200mm Concrete Strip Footing (20 MPa)",
+        description:
+          "Cost-engineered 2-bedroom rectangular footprint using Maxi bricks and long-span IBR roof sheeting to minimize timber and masonry labour costs.",
+        svgDiagram: `
+          <svg viewBox="0 0 320 180" width="100%" height="100%" aria-label="2 bedroom floor plan">
+            <rect x="55" y="30" width="210" height="120" rx="6" fill="#ffffff" stroke="#264836" stroke-width="1.8"/>
+            <line x1="155" y1="30" x2="155" y2="150" stroke="#91a296" stroke-width="1.4"/>
+            <line x1="55" y1="90" x2="155" y2="90" stroke="#91a296" stroke-width="1.4"/>
+            <line x1="115" y1="70" x2="155" y2="70" stroke="#91a296" stroke-width="1.2"/>
+            <text x="210" y="92" font-family="-apple-system, sans-serif" font-size="8" fill="#264836" text-anchor="middle" font-weight="700">KITCHEN / LOUNGE</text>
+            <text x="105" y="55" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 1</text>
+            <text x="105" y="122" font-family="-apple-system, sans-serif" font-size="7" fill="#767873" text-anchor="middle" font-weight="600">BEDROOM 2</text>
+          </svg>
+        `,
+        materials: [
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ready-Mix Concrete 20 MPa", unit: "m³", qty: 19, basePrice: 1680 },
+          { category: "1. Foundation & Concrete Slab", priceGroup: "concrete", item: "Ref 193 Welded Reinforcing Mesh", unit: "sheets", qty: 8, basePrice: 680 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Cement Maxi Bricks (290 × 140 × 90mm)", unit: "bricks", qty: 7800, basePrice: 4.60 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "42.5N Structural Cement (50kg Bags)", unit: "bags", qty: 115, basePrice: 118 },
+          { category: "2. Masonry & Walling", priceGroup: "masonry", item: "Building & Plaster Sand", unit: "m³", qty: 24, basePrice: 420 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "timber", item: "Gable SA Pine S5 Trusses + 50×76mm Purlins", unit: "lot", qty: 1, basePrice: 21500 },
+          { category: "3. Roof Frame & Chromadek IBR", priceGroup: "roofing", item: "0.5mm Chromadek IBR Roof Sheeting + Sisalation", unit: "m²", qty: 112, basePrice: 185 },
+          { category: "4. Finishes, Glazing & MEP", priceGroup: "finishes", item: "Windows, Doors, Tiles, Plumbing & Electrical Package", unit: "lot", qty: 1, basePrice: 52000 }
+        ],
+        planBuilders: [
+          {
+            builderId: "B-05",
+            completedCount: 22,
+            labourRatePerSqm: 1290,
+            estimatedDays: 38,
+            notes: "Rapid 5-to-6 week delivery for secondary dwellings, backyard rental units, and rural starter homes."
+          },
+          {
+            builderId: "B-04",
+            completedCount: 16,
+            labourRatePerSqm: 1350,
+            estimatedDays: 35,
+            notes: "Includes full internal skim plaster and ceiling installation."
+          }
+        ]
+      }
+    ];
+
+    let activePlan = null;
+    let selectedBuilderId = null;
+    let activeProfileBuilderId = null;
+
+    let selectedProvince = "Gauteng";
+    let selectedTown = "Midrand";
+    let selectedStoreId = "GP-MID-BUILDERS";
+    let desiredStartDate = "2027-01-05";
+
+    const formatZAR = (amount, decimals = 0) => {
+      return (
+        "R " +
+        Number(amount).toLocaleString("en-ZA", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        })
+      );
+    };
+
+    const renderStars = (score) => {
+      const full = Math.floor(score);
+      const half = score - full >= 0.5 ? "½" : "";
+      return "★".repeat(full) + half + "☆".repeat(Math.max(0, 5 - Math.ceil(score)));
+    };
+
+    function getActiveStore() {
+      const towns = regionalHardwareStores[selectedProvince] || {};
+      const stores = towns[selectedTown] || [];
+      return stores.find((s) => s.id === selectedStoreId) || stores[0];
+    }
+
+    function getUnitPriceForStore(materialItem, store) {
+      if (!store) return materialItem.basePrice;
+      if (store.overrides && Object.prototype.hasOwnProperty.call(store.overrides, materialItem.item)) {
+        return store.overrides[materialItem.item];
+      }
+      const mult = (store.multipliers && store.multipliers[materialItem.priceGroup]) || 1.0;
+      const raw = materialItem.basePrice * mult;
+      return materialItem.basePrice < 50 ? Number(raw.toFixed(2)) : Math.round(raw);
+    }
+
+    function calculateMaterialTotal(plan, store = null) {
+      return plan.materials.reduce((sum, item) => {
+        const unitP = store ? getUnitPriceForStore(item, store) : item.basePrice;
+        return sum + item.qty * unitP;
+      }, 0);
+    }
+
+    function evaluateBuilderAvailability(builder, startDateStr, requiredWorkingDays) {
+      const { effectiveStartStr, endDateStr } = addWorkingDays(startDateStr, requiredWorkingDays);
+      const conflicts = (builder.bookedSlots || []).filter((slot) =>
+        rangesOverlap(effectiveStartStr, endDateStr, slot.start, slot.end)
+      );
+      return {
+        isAvailable: conflicts.length === 0,
+        effectiveStartStr,
+        endDateStr,
+        conflicts
+      };
+    }
+
+    function buildWhatsAppUrl(builder, plan, startStr, endStr, days, storeName, grandTotal) {
+      const msg =
+        `Hello ${builder.name}, I found your verified profile on yakaIkaya.\n\n` +
+        `I would like to check your availability & book your crew for:\n` +
+        `• House Plan: ${plan.code} — ${plan.name} (${plan.areaSqm} m²)\n` +
+        `• Site Location: ${selectedTown}, ${selectedProvince}\n` +
+        `• Preferred Start Date: ${formatDisplayDate(startStr)}\n` +
+        `• Required Duration: ${days} working days (Est. Handover: ${formatDisplayDate(endStr)})\n` +
+        `• Hardware BOQ Store: ${storeName}\n` +
+        `• Est. Turnkey Budget: ${formatZAR(grandTotal)}\n\n` +
+        `Please confirm if your team is available for this window.`;
+      return `https://wa.me/${builder.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function buildMailtoUrl(builder, plan, startStr, endStr, days, storeName, grandTotal) {
+      const subject = `Site Booking & Availability Check: ${plan.code} (${selectedTown}) — Start ${formatDisplayDate(startStr)}`;
+      const body =
+        `Dear ${builder.name},\n\n` +
+        `I am requesting a site availability confirmation and build booking via yakaIkaya:\n\n` +
+        `- Plan Code: ${plan.code} (${plan.name} - ${plan.areaSqm} m²)\n` +
+        `- Site Location: ${selectedTown}, ${selectedProvince}\n` +
+        `- Proposed Start Date: ${formatDisplayDate(startStr)}\n` +
+        `- Estimated Duration: ${days} working days (Est. Completion: ${formatDisplayDate(endStr)})\n` +
+        `- Selected Hardware Store: ${storeName}\n` +
+        `- Estimated Total Cost (Materials + Labour): ${formatZAR(grandTotal)}\n\n` +
+        `Kindly confirm if your crew has capacity for these dates.\n\nRegards,`;
+      return `mailto:${builder.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function onProvinceChange(newProv) {
+      selectedProvince = newProv;
+      const townKeys = Object.keys(regionalHardwareStores[selectedProvince]);
+      selectedTown = townKeys[0];
+      selectedStoreId = regionalHardwareStores[selectedProvince][selectedTown][0].id;
+      renderDetailsContent();
+    }
+
+    function onTownChange(newTown) {
+      selectedTown = newTown;
+      selectedStoreId = regionalHardwareStores[selectedProvince][selectedTown][0].id;
+      renderDetailsContent();
+    }
+
+    function onStoreChange(newStoreId) {
+      selectedStoreId = newStoreId;
+      renderDetailsContent();
+    }
+
+    function onStartDateChange(newDate) {
+      if (!newDate) return;
+      desiredStartDate = newDate;
+      if (activePlan) renderDetailsContent();
+      if (activeProfileBuilderId) renderBuilderProfile();
+    }
+
+    function showView(viewId) {
+      ["listView", "detailsView", "builderProfileView"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      activePlan = null;
+      activeProfileBuilderId = null;
+      showView("listView");
+      renderPlansList();
+    }
+
+    function renderPlansList() {
+      const bedVal = document.getElementById("bedFilter").value;
+      const roofVal = document.getElementById("roofFilter").value;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("plansGrid");
+      const currentStore = getActiveStore();
+
+      const filtered = housePlans.filter((plan) => {
+        const matchBed = bedVal === "all" || String(plan.bedrooms) === bedVal;
+        const matchRoof = roofVal === "all" || plan.roofCategory === roofVal;
+        const matchQuery =
+          !query ||
+          plan.name.toLowerCase().includes(query) ||
+          plan.description.toLowerCase().includes(query) ||
+          plan.code.toLowerCase().includes(query);
+        return matchBed && matchRoof && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 36px; background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card); color: var(--muted);">No house plans match your current filter criteria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((plan) => {
+          const matTotal = calculateMaterialTotal(plan, currentStore);
+          const avgLabour = plan.areaSqm * plan.planBuilders[0].labourRatePerSqm;
+          const estTotal = matTotal + avgLabour;
+
+          return `
+            <article class="plan-card">
+              <div class="plan-blueprint">
+                <span class="plan-code">${plan.code}</span>
+                <span class="plan-tag">${plan.tag}</span>
+                ${plan.svgDiagram}
+              </div>
+              <div class="plan-body">
+                <div>
+                  <h2 class="plan-title">${plan.name}</h2>
+                  <p class="plan-desc">${plan.description}</p>
+                </div>
+
+                <div>
+                  <div class="specs-strip">
+                    <div class="spec-item"><span>Area</span><strong>${plan.areaSqm} m²</strong></div>
+                    <div class="spec-item"><span>Beds</span><strong>${plan.bedrooms}</strong></div>
+                    <div class="spec-item"><span>Baths</span><strong>${plan.bathrooms}</strong></div>
+                    <div class="spec-item"><span>Garage</span><strong>${plan.garages}</strong></div>
+                  </div>
+
+                  <div class="cost-summary-row">
+                    <div>
+                      <div class="cost-label">Est. Turnkey (${selectedTown})</div>
+                      <div style="font-size: 0.78rem; color: var(--muted);">Materials (${currentStore.chain}): ${formatZAR(matTotal)}</div>
+                    </div>
+                    <div class="cost-value">${formatZAR(estTotal)}</div>
+                  </div>
+
+                  <button class="btn" onclick="openPlanDetails('${plan.id}')">
+                    View Specs, Store BOQ & Book Builder
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openPlanDetails(planId) {
+      activePlan = housePlans.find((p) => p.id === planId);
+      if (!activePlan) return;
+
+      if (!selectedBuilderId || !activePlan.planBuilders.some((pb) => pb.builderId === selectedBuilderId)) {
+        selectedBuilderId = activePlan.planBuilders[0].builderId;
+      }
+      showView("detailsView");
+      renderDetailsContent();
+    }
+
+    function selectBuilder(builderId, scrollToBooking = false) {
+      selectedBuilderId = builderId;
+      renderDetailsContent();
+      if (scrollToBooking) {
+        const el = document.getElementById("builderBookingSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function renderDetailsContent() {
+      const plan = activePlan;
+      const activeStore = getActiveStore();
+      const baseMatTotal = calculateMaterialTotal(plan, null);
+      const matTotal = calculateMaterialTotal(plan, activeStore);
+      const storeDiff = matTotal - baseMatTotal;
+
+      const activePlanBuilder =
+        plan.planBuilders.find((pb) => pb.builderId === selectedBuilderId) || plan.planBuilders[0];
+      const activeBuilderProfile = buildersDirectory[activePlanBuilder.builderId];
+      const labourTotal = plan.areaSqm * activePlanBuilder.labourRatePerSqm;
+      const grandTotal = matTotal + labourTotal;
+      const costPerSqm = grandTotal / plan.areaSqm;
+
+      const activeAvail = evaluateBuilderAvailability(
+        activeBuilderProfile,
+        desiredStartDate,
+        activePlanBuilder.estimatedDays
+      );
+
+      document.getElementById("selectedBuilderBanner").innerHTML =
+        `Store: <strong style="color: var(--ink);">${activeStore.chain} (${selectedTown})</strong> &middot; Builder: <strong style="color: var(--forest);">${activeBuilderProfile.name}</strong> (${activePlanBuilder.estimatedDays} days)`;
+
+      const provinceOptions = Object.keys(regionalHardwareStores)
+        .map((prov) => `<option value="${prov}" ${prov === selectedProvince ? "selected" : ""}>${prov}</option>`)
+        .join("");
+
+      const townOptions = Object.keys(regionalHardwareStores[selectedProvince])
+        .map((town) => `<option value="${town}" ${town === selectedTown ? "selected" : ""}>${town}</option>`)
+        .join("");
+
+      const storeList = regionalHardwareStores[selectedProvince][selectedTown];
+      const storeOptions = storeList
+        .map((st) => {
+          const stTotal = calculateMaterialTotal(plan, st);
+          return `<option value="${st.id}" ${st.id === activeStore.id ? "selected" : ""}>${st.name} — ${formatZAR(stTotal)}</option>`;
+        })
+        .join("");
+
+      let diffHtml = `<span style="color: var(--muted);">Benchmark Parity (R 0)</span>`;
+      if (storeDiff < 0) {
+        diffHtml = `<span class="price-delta-neg">Saves ${formatZAR(Math.abs(storeDiff))} vs. Gauteng Base</span>`;
+      } else if (storeDiff > 0) {
+        diffHtml = `<span class="price-delta-pos">+${formatZAR(storeDiff)} Regional Transport/Rate Variance</span>`;
+      }
+
+      let currentCat = "";
+      const materialRows = plan.materials
+        .map((m) => {
+          let catHeader = "";
+          if (m.category !== currentCat) {
+            currentCat = m.category;
+            catHeader = `<tr class="category-row"><td colspan="5">${currentCat}</td></tr>`;
+          }
+          const storeUnitPrice = getUnitPriceForStore(m, activeStore);
+          const lineTotal = m.qty * storeUnitPrice;
+          const decimals = storeUnitPrice < 50 ? 2 : 0;
+          const swatchColor = priceGroupSwatches[m.priceGroup] || "#91a296";
+
+          let unitDiffTag = "";
+          if (storeUnitPrice < m.basePrice) {
+            unitDiffTag = `<div style="font-size:0.74rem; color:var(--forest);">↓ base ${formatZAR(m.basePrice, decimals)}</div>`;
+          } else if (storeUnitPrice > m.basePrice) {
+            unitDiffTag = `<div style="font-size:0.74rem; color:var(--earth-terracotta);">↑ base ${formatZAR(m.basePrice, decimals)}</div>`;
+          }
+
+          return `
+            ${catHeader}
+            <tr>
+              <td><span class="swatch-dot" style="background:${swatchColor};"></span>${m.item}</td>
+              <td class="num">${m.qty.toLocaleString("en-ZA")}</td>
+              <td style="color: var(--muted);">${m.unit}</td>
+              <td class="num">
+                ${formatZAR(storeUnitPrice, decimals)}
+                ${unitDiffTag}
+              </td>
+              <td class="num"><strong>${formatZAR(lineTotal)}</strong></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const buildersHtml = plan.planBuilders
+        .map((pb) => {
+          const b = buildersDirectory[pb.builderId];
+          const bLabour = plan.areaSqm * pb.labourRatePerSqm;
+          const bTotal = matTotal + bLabour;
+          const isSelected = b.id === activeBuilderProfile.id;
+
+          const avail = evaluateBuilderAvailability(b, desiredStartDate, pb.estimatedDays);
+          const waUrl = buildWhatsAppUrl(
+            b,
+            plan,
+            avail.effectiveStartStr,
+            avail.endDateStr,
+            pb.estimatedDays,
+            activeStore.name,
+            bTotal
+          );
+          const mailUrl = buildMailtoUrl(
+            b,
+            plan,
+            avail.effectiveStartStr,
+            avail.endDateStr,
+            pb.estimatedDays,
+            activeStore.name,
+            bTotal
+          );
+
+          return `
+            <div class="builder-card ${isSelected ? "selected-card" : ""}">
+              <div>
+                <div class="builder-header">
+                  <div>
+                    <div class="builder-name">${b.name}</div>
+                    <div class="builder-reg">${b.reg}</div>
+                  </div>
+                  <span class="badge-verified">Built ${pb.completedCount}×</span>
+                </div>
+                <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 6px;">
+                  ${b.location} &middot;
+                  <strong style="color: var(--gold);">★ ${b.rating.toFixed(1)}</strong> (${b.reviewCount} reviews)
+                </div>
+
+                <div class="builder-metrics">
+                  <div>
+                    <span>Rate / m²</span>
+                    <strong>${formatZAR(pb.labourRatePerSqm)}</strong>
+                  </div>
+                  <div>
+                    <span>Labour Est.</span>
+                    <strong>${formatZAR(bLabour)}</strong>
+                  </div>
+                  <div>
+                    <span>Duration</span>
+                    <strong>${pb.estimatedDays} Days</strong>
+                  </div>
+                </div>
+
+                <div class="avail-banner ${avail.isAvailable ? "free" : "busy"}">
+                  ${
+                    avail.isAvailable
+                      ? `<strong>Available</strong> &middot; ${formatDisplayDate(avail.effectiveStartStr)} &rarr; ${formatDisplayDate(avail.endDateStr)}`
+                      : `<strong>Schedule Conflict</strong> &middot; ${avail.conflicts[0].project} (${formatDisplayDate(avail.conflicts[0].start)} – ${formatDisplayDate(avail.conflicts[0].end)})`
+                  }
+                  <div class="avail-track">
+                    <div class="avail-fill" style="width: ${avail.isAvailable ? "100%" : "45%"};"></div>
+                  </div>
+                </div>
+
+                <div class="contact-strip">
+                  <a class="contact-chip wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" title="Message ${b.name} on WhatsApp">
+                    WhatsApp (${b.whatsappDisplay})
+                  </a>
+                  <a class="contact-chip email" href="${mailUrl}" title="Email ${b.name}">
+                    Email Quote
+                  </a>
+                </div>
+
+                <p class="builder-notes">${pb.notes} (${b.teamSize}).</p>
+              </div>
+
+              <div class="builder-footer">
+                <div class="builder-actions">
+                  <button class="profile-btn" onclick="openBuilderProfile('${b.id}')">
+                    Profile
+                  </button>
+                  <button class="quote-btn ${isSelected ? "selected" : ""}" onclick="selectBuilder('${b.id}', false)">
+                    ${isSelected ? "✓ Rate Applied" : "Apply Rate"}
+                  </button>
+                  <button class="book-btn" onclick="selectBuilder('${b.id}', true)">
+                    Book Dates
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const activeWaUrl = buildWhatsAppUrl(
+        activeBuilderProfile,
+        plan,
+        activeAvail.effectiveStartStr,
+        activeAvail.endDateStr,
+        activePlanBuilder.estimatedDays,
+        activeStore.name,
+        grandTotal
+      );
+      const activeMailUrl = buildMailtoUrl(
+        activeBuilderProfile,
+        plan,
+        activeAvail.effectiveStartStr,
+        activeAvail.endDateStr,
+        activePlanBuilder.estimatedDays,
+        activeStore.name,
+        grandTotal
+      );
+
+      const slotsListHtml =
+        activeBuilderProfile.bookedSlots.length === 0
+          ? `<div style="color: var(--forest); margin-top: 8px;">No conflicting bookings on record for 2027.</div>`
+          : activeBuilderProfile.bookedSlots
+              .map(
+                (s) => `
+              <div class="slot-item ${s.status === "Tentative Booking" ? "confirmed" : ""}">
+                <strong>${formatDisplayDate(s.start)} &rarr; ${formatDisplayDate(s.end)}</strong><br/>
+                ${s.project} <span style="color: var(--muted);">(${s.status})</span>
+              </div>
+            `
+              )
+              .join("");
+
+      document.getElementById("detailsContent").innerHTML = `
+        <div class="details-top-grid">
+          <div class="details-blueprint-box">
+            <div style="width: 100%; height: 215px;">${plan.svgDiagram}</div>
+            <div class="details-blueprint-caption">Plan ${plan.code} &middot; Footprint ${plan.footprint} &middot; Scale NTS</div>
+          </div>
+
+          <div>
+            <span style="background: var(--earth-clay); color: #fff; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;">${plan.code} &middot; ${plan.tag}</span>
+            <h1 style="font-size: 1.65rem; font-weight: 700; color: var(--forest); letter-spacing: -0.02em; margin: 10px 0 8px;">${plan.name}</h1>
+            <p style="color: var(--muted); font-size: 0.92rem;">${plan.description}</p>
+
+            <div class="spec-grid-detail">
+              <div><span>Total Floor Area</span><strong>${plan.areaSqm} m²</strong></div>
+              <div><span>Outer Dimensions</span><strong>${plan.footprint}</strong></div>
+              <div><span>Bedrooms / Baths</span><strong>${plan.bedrooms} Bed / ${plan.bathrooms} Bath</strong></div>
+              <div><span>Garage Capacity</span><strong>${plan.garages === 0 ? "None (Open Parking)" : plan.garages + " Cars"}</strong></div>
+              <div><span>Roof Structure</span><strong>${plan.roofType}</strong></div>
+              <div><span>Masonry Wall Spec</span><strong>${plan.wallSpec}</strong></div>
+              <div style="grid-column: 1 / -1;"><span>Foundation Spec</span><strong>${plan.foundation}</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COST KPI SUMMARY -->
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">1. Materials (${activeStore.chain} — ${selectedTown})</div>
+            <div class="kpi-val">${formatZAR(matTotal)}</div>
+            <div class="kpi-sub">${formatZAR(matTotal / plan.areaSqm)} / m² &middot; ${diffHtml}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">2. Builder Labour (${activeBuilderProfile.name})</div>
+            <div class="kpi-val">${formatZAR(labourTotal)}</div>
+            <div class="kpi-sub">${formatZAR(activePlanBuilder.labourRatePerSqm)} / m² &middot; Est. ${activePlanBuilder.estimatedDays} working days</div>
+          </div>
+          <div class="kpi-box total">
+            <div class="kpi-label">3. Total Estimated Build Cost</div>
+            <div class="kpi-val" style="color: var(--forest);">${formatZAR(grandTotal)}</div>
+            <div class="kpi-sub">All-in rate: ${formatZAR(costPerSqm)} / m² (Excl. VAT & land)</div>
+          </div>
+        </div>
+
+        <!-- MATERIALS & QUANTITIES TABLE WITH REGIONAL STORE FILTERS -->
+        <div class="section-heading">
+          <span>Bill of Quantities — Materials & Unit Pricing</span>
+          <small>Includes 5% standard site wastage allowance</small>
+        </div>
+
+        <div class="boq-filter-panel">
+          <div class="boq-filter-grid">
+            <div class="boq-field">
+              <label for="boqProvinceSelect">1. Select Province</label>
+              <select id="boqProvinceSelect" onchange="onProvinceChange(this.value)">
+                ${provinceOptions}
+              </select>
+            </div>
+
+            <div class="boq-field">
+              <label for="boqTownSelect">2. Select Town / City</label>
+              <select id="boqTownSelect" onchange="onTownChange(this.value)">
+                ${townOptions}
+              </select>
+            </div>
+
+            <div class="boq-field">
+              <label for="boqStoreSelect">3. Hardware Store in ${selectedTown}</label>
+              <select id="boqStoreSelect" onchange="onStoreChange(this.value)">
+                ${storeOptions}
+              </select>
+            </div>
+          </div>
+
+          <div class="store-meta-strip">
+            <div>
+              <span class="store-badge">${activeStore.chain}</span>
+              <strong style="margin-left: 6px;">${activeStore.branch}</strong>
+              <span style="color: var(--muted);"> &mdash; ${activeStore.deliveryNote}</span>
+            </div>
+            <div>${diffHtml}</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Material Description & Specification</th>
+                <th class="num">Quantity</th>
+                <th>Unit</th>
+                <th class="num">${activeStore.chain} Unit Price</th>
+                <th class="num">Line Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${materialRows}
+              <tr class="total-row">
+                <td colspan="4">Total Materials at ${activeStore.name}</td>
+                <td class="num">${formatZAR(matTotal)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- VERIFIED BUILDERS SECTION -->
+        <div class="section-heading">
+          <span>Builders Who Have Built This Exact Plan</span>
+          <small>Contact via WhatsApp/Email, inspect profile, or check start-date availability</small>
+        </div>
+
+        <!-- START DATE AVAILABILITY BAR -->
+        <div class="boq-filter-panel" style="margin-bottom: 18px;">
+          <div class="boq-filter-grid">
+            <div class="boq-field">
+              <label for="projectStartDateInput">Preferred Construction Start Date</label>
+              <input type="date" id="projectStartDateInput" value="${desiredStartDate}" onchange="onStartDateChange(this.value)" />
+            </div>
+            <div class="boq-field">
+              <label>Plan Working Days Required</label>
+              <div style="font-size: 0.88rem; padding: 9px 14px; background: var(--surface); border-radius: var(--radius-input); border: 1px solid var(--border-subtle);">
+                ${activePlanBuilder.estimatedDays} Working Days (Excl. Weekends & SA Holidays)
+              </div>
+            </div>
+            <div class="boq-field">
+              <label>Calculated Completion Date (${activeBuilderProfile.name})</label>
+              <div style="font-size: 0.88rem; padding: 9px 14px; background: var(--surface); border-radius: var(--radius-input); border: 1px solid var(--border-subtle); font-weight: 600; color: var(--forest);">
+                ${formatDisplayDate(activeAvail.effectiveStartStr)} &rarr; ${formatDisplayDate(activeAvail.endDateStr)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="builders-grid">
+          ${buildersHtml}
+        </div>
+
+        <!-- INTERACTIVE BUILDER AVAILABILITY & BOOKING PANEL -->
+        <div class="booking-panel" id="builderBookingSection">
+          <div class="section-heading" style="margin-bottom: 10px;">
+            <span>Check Availability & Book Builder — ${activeBuilderProfile.name}</span>
+            <small>${activeBuilderProfile.reg}</small>
+          </div>
+
+          <div class="booking-grid">
+            <div class="schedule-timeline-box">
+              <div style="font-weight: 700; color: var(--forest);">Contractor Schedule & Direct Contact</div>
+              <div style="margin-top: 6px; color: var(--muted);">
+                Required Window: <strong style="color: var(--ink);">${activePlanBuilder.estimatedDays} working days</strong><br/>
+                Start: <strong style="color: var(--ink);">${formatDisplayDate(activeAvail.effectiveStartStr)}</strong> &middot;
+                Finish: <strong style="color: var(--ink);">${formatDisplayDate(activeAvail.endDateStr)}</strong>
+              </div>
+
+              <div class="status-result-box ${activeAvail.isAvailable ? "available" : "conflict"}">
+                ${
+                  activeAvail.isAvailable
+                    ? `<strong>Crew Available for Full ${activePlanBuilder.estimatedDays}-Day Window</strong><br/>No overlapping site commitments between ${formatDisplayDate(activeAvail.effectiveStartStr)} and ${formatDisplayDate(activeAvail.endDateStr)}.`
+                    : `<strong>Date Conflict Detected</strong><br/>Overlaps with ${activeAvail.conflicts[0].project} (${formatDisplayDate(activeAvail.conflicts[0].start)} – ${formatDisplayDate(activeAvail.conflicts[0].end)}). Pick a later start date or select another builder.`
+                }
+              </div>
+
+              <div class="contact-strip" style="margin-top: 12px;">
+                <a class="contact-chip wa" href="${activeWaUrl}" target="_blank" rel="noopener noreferrer">
+                  WhatsApp ${activeBuilderProfile.whatsappDisplay}
+                </a>
+                <a class="contact-chip email" href="${activeMailUrl}">
+                  Email ${activeBuilderProfile.email}
+                </a>
+              </div>
+
+              <div style="margin-top: 14px; border-top: 1px solid var(--divider); padding-top: 10px;">
+                <div style="font-weight: 600; font-size: 0.82rem; color: var(--muted);">Existing Committed Site Windows</div>
+                ${slotsListHtml}
+              </div>
+            </div>
+
+            <div>
+              <form onsubmit="submitBuilderBooking(event)">
+                <div style="font-weight: 700; font-size: 1.08rem; color: var(--ink); margin-bottom: 12px;">
+                  Reserve Construction Slot (${plan.code} in ${selectedTown})
+                </div>
+
+                <div class="form-row">
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:5px;">Your Full Name</label>
+                    <input type="text" id="bookClientName" style="width:100%; background:var(--surface);" placeholder="e.g. Andile Caesar Zola" required />
+                  </div>
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:5px;">WhatsApp / Cell Number</label>
+                    <input type="text" id="bookClientPhone" style="width:100%; background:var(--surface);" placeholder="e.g. 082 000 0000" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:5px;">Email Address</label>
+                    <input type="text" id="bookClientEmail" style="width:100%; background:var(--surface);" placeholder="e.g. name@domain.co.za" required />
+                  </div>
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:5px;">Stand / Erf Location</label>
+                    <input type="text" id="bookSiteErf" style="width:100%; background:var(--surface);" value="${selectedTown}, ${selectedProvince}" required />
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 14px;">
+                  <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:5px;">Site Notes (Soil, Water, Material Supply)</label>
+                  <textarea id="bookNotes" rows="2" style="width:100%; background:var(--surface);" placeholder="e.g. Materials supplied via ${activeStore.name}; labour-only or turnkey contract..."></textarea>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                  <button type="submit" class="btn" style="width: auto; padding: 12px 24px;">
+                    ${activeAvail.isAvailable ? "Confirm Tentative Site Booking" : "Request Waitlist / Alternate Date"}
+                  </button>
+                  <span id="bookingFeedbackMsg" style="font-size: 0.82rem; color: var(--forest); font-weight: 600;"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitBuilderBooking(event) {
+      event.preventDefault();
+      const plan = activePlan;
+      const activePlanBuilder =
+        plan.planBuilders.find((pb) => pb.builderId === selectedBuilderId) || plan.planBuilders[0];
+      const builder = buildersDirectory[activePlanBuilder.builderId];
+      const clientName = document.getElementById("bookClientName").value.trim();
+      const siteErf = document.getElementById("bookSiteErf").value.trim();
+
+      const avail = evaluateBuilderAvailability(
+        builder,
+        desiredStartDate,
+        activePlanBuilder.estimatedDays
+      );
+
+      builder.bookedSlots.push({
+        start: avail.effectiveStartStr,
+        end: avail.endDateStr,
+        project: `${plan.code} (${siteErf} — ${clientName})`,
+        status: "Tentative Booking"
+      });
+
+      renderDetailsContent();
+      const feedback = document.getElementById("bookingFeedbackMsg");
+      if (feedback) {
+        feedback.textContent = `✓ Slot locked (${formatDisplayDate(avail.effectiveStartStr)} – ${formatDisplayDate(avail.endDateStr)})! Use WhatsApp or Email to send the BOQ packet.`;
+      }
+    }
+
+    // BUILDER PROFILE PAGE LOGIC
+    function openBuilderProfile(builderId) {
+      activeProfileBuilderId = builderId;
+      const backBtn = document.getElementById("backFromProfileBtn");
+      backBtn.textContent = activePlan
+        ? `← Back to ${activePlan.code} (${activePlan.name})`
+        : "← Back to all house plans";
+
+      showView("builderProfileView");
+      renderBuilderProfile();
+    }
+
+    function renderBuilderProfile() {
+      const b = buildersDirectory[activeProfileBuilderId];
+      if (!b) return;
+
+      const activeStore = getActiveStore();
+      const planMatch = activePlan
+        ? activePlan.planBuilders.find((pb) => pb.builderId === b.id)
+        : null;
+
+      const requiredDays = planMatch ? planMatch.estimatedDays : 90;
+      const avail = evaluateBuilderAvailability(b, desiredStartDate, requiredDays);
+
+      const estTotal = activePlan && planMatch
+        ? calculateMaterialTotal(activePlan, activeStore) + planMatch.labourRatePerSqm * activePlan.areaSqm
+        : 0;
+
+      const waUrl = activePlan && planMatch
+        ? buildWhatsAppUrl(b, activePlan, avail.effectiveStartStr, avail.endDateStr, requiredDays, activeStore.name, estTotal)
+        : `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(`Hello ${b.name}, I found your verified builder profile on yakaIkaya and would like to enquire about your availability.`)}`;
+
+      const mailUrl = activePlan && planMatch
+        ? buildMailtoUrl(b, activePlan, avail.effectiveStartStr, avail.endDateStr, requiredDays, activeStore.name, estTotal)
+        : `mailto:${b.email}?subject=${encodeURIComponent(`Construction Enquiry via yakaIkaya — ${b.name}`)}`;
+
+      const subBars = [
+        { label: "Workmanship", val: b.subRatings.workmanship },
+        { label: "Timeliness", val: b.subRatings.timeliness },
+        { label: "Budget Control", val: b.subRatings.costControl },
+        { label: "Communication", val: b.subRatings.communication }
+      ]
+        .map(
+          (item) => `
+          <div class="bar-row">
+            <span style="color: var(--muted);">${item.label}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${(item.val / 5) * 100}%"></div>
+            </div>
+            <strong>${item.val.toFixed(1)}</strong>
+          </div>
+        `
+        )
+        .join("");
+
+      const pastBuildRows = b.pastBuilds
+        .map(
+          (pb) => `
+          <tr>
+            <td><strong>${pb.planCode}</strong></td>
+            <td>${pb.suburb}</td>
+            <td class="num">${pb.year}</td>
+            <td class="num">${pb.actualDays} days</td>
+            <td class="num">${pb.finalCost}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      const reviewsHtml = b.reviews
+        .map(
+          (r) => `
+          <article class="review-card">
+            <div class="review-top">
+              <div>
+                <div class="review-author">${r.author} <span style="font-weight: 400; color: var(--muted); font-size: 0.84rem;">&middot; ${r.location}</span></div>
+                <div class="review-meta">Verified Build: ${r.planBuilt} &middot; ${r.date}</div>
+              </div>
+              <div style="font-weight: 700; color: var(--gold); font-size: 0.88rem;">
+                ${renderStars(r.rating)} (${Number(r.rating).toFixed(1)})
+              </div>
+            </div>
+            <p class="review-body">"${r.comment}"</p>
+            <div class="review-tags">
+              ${r.tags.map((t) => `<span class="review-tag">✓ ${t}</span>`).join("")}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.getElementById("builderProfileContent").innerHTML = `
+        <div class="profile-hero">
+          <div class="builder-monogram">${b.monogram}</div>
+          <div>
+            <span style="background: var(--forest-soft); color: var(--forest); font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;">Verified NHBRC Contractor</span>
+            <h1 style="font-size: 1.65rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin: 8px 0 3px;">${b.name}</h1>
+            <div style="font-size: 0.84rem; color: var(--muted);">
+              ${b.reg} &middot; ${b.yearsActive} Years Experience &middot; HQ: ${b.location}
+            </div>
+            <p style="font-size: 0.92rem; margin: 10px 0 12px; color: var(--ink);">${b.bio}</p>
+            <div class="contact-strip">
+              <a class="contact-chip wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+                WhatsApp (${b.whatsappDisplay})
+              </a>
+              <a class="contact-chip email" href="${mailUrl}">
+                Email (${b.email})
+              </a>
+            </div>
+          </div>
+
+          <div class="rating-summary-box">
+            <div class="rating-big">${b.rating.toFixed(1)}</div>
+            <div class="stars-text">${renderStars(b.rating)}</div>
+            <div style="font-size: 0.78rem; color: var(--muted);">${b.reviewCount} Verified Reviews</div>
+          </div>
+        </div>
+
+        <!-- PROFILE KPIs -->
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">On-Time Handover Rate</div>
+            <div class="kpi-val">${b.onTimeRate}</div>
+            <div class="kpi-sub">Completed within agreed schedule</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">BOQ Budget Adherence</div>
+            <div class="kpi-val">${b.budgetAccuracy}</div>
+            <div class="kpi-sub">Final cost vs. initial quote</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Active Site Crew</div>
+            <div class="kpi-val" style="font-size: 1.08rem;">${b.teamSize}</div>
+            <div class="kpi-sub">Areas: ${b.serviceAreas.slice(0, 3).join(", ")}</div>
+          </div>
+          ${
+            planMatch
+              ? `<div class="kpi-box total">
+                  <div class="kpi-label">Rate For ${activePlan.code} (${activePlan.areaSqm}m²)</div>
+                  <div class="kpi-val" style="color: var(--forest);">${formatZAR(planMatch.labourRatePerSqm)}/m²</div>
+                  <div class="kpi-sub">Est. ${planMatch.estimatedDays} days &middot; Total Labour ${formatZAR(planMatch.labourRatePerSqm * activePlan.areaSqm)}</div>
+                </div>`
+              : ""
+          }
+        </div>
+
+        <!-- PROFILE AVAILABILITY CHECKER -->
+        <div class="boq-filter-panel" style="margin-bottom: 24px;">
+          <div class="boq-filter-grid">
+            <div class="boq-field">
+              <label for="profileStartDate">Check Start Date Availability</label>
+              <input type="date" id="profileStartDate" value="${desiredStartDate}" onchange="onStartDateChange(this.value)" />
+            </div>
+            <div class="boq-field">
+              <label>Window (${requiredDays} Working Days)</label>
+              <div style="font-size: 0.88rem; padding: 9px 14px; background: var(--surface); border-radius: var(--radius-input); border: 1px solid var(--border-subtle);">
+                ${formatDisplayDate(avail.effectiveStartStr)} &rarr; ${formatDisplayDate(avail.endDateStr)}
+              </div>
+            </div>
+            <div class="boq-field">
+              <label>Status</label>
+              <div style="font-size: 0.88rem; padding: 9px 14px; border-radius: var(--radius-input); font-weight: 600; background: ${avail.isAvailable ? "var(--forest-soft)" : "var(--earth-terracotta-soft)"}; color: ${avail.isAvailable ? "var(--forest)" : "var(--earth-terracotta)"};">
+                ${avail.isAvailable ? "✓ Available for Dates" : "⚠ Conflict with Existing Job"}
+              </div>
+            </div>
+          </div>
+          ${
+            planMatch
+              ? `<div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 10px;">
+                  <button class="btn" style="width: auto; padding: 12px 24px;" onclick="applyBuilderAndBook('${b.id}')">
+                    Proceed to Book ${b.name} for ${activePlan.code}
+                  </button>
+                </div>`
+              : ""
+          }
+        </div>
+
+        <div class="profile-two-col">
+          <div>
+            <div class="rating-breakdown-card">
+              <div class="section-heading" style="font-size: 1.05rem;">
+                <span>Audit Score Breakdown</span>
+              </div>
+              ${subBars}
+            </div>
+
+            <div class="rating-breakdown-card">
+              <div class="section-heading" style="font-size: 1.05rem;">
+                <span>Direct Contact & Operating Regions</span>
+              </div>
+              <div style="font-size: 0.85rem; line-height: 1.85; color: var(--muted);">
+                <div><strong style="color: var(--ink);">Office:</strong> ${b.phone}</div>
+                <div><strong style="color: var(--ink);">WhatsApp:</strong> ${b.whatsappDisplay}</div>
+                <div><strong style="color: var(--ink);">Email:</strong> ${b.email}</div>
+                <div><strong style="color: var(--ink);">Regions:</strong> ${b.serviceAreas.join(", ")}</div>
+              </div>
+            </div>
+
+            <div class="projects-card">
+              <div class="section-heading" style="font-size: 1.05rem;">
+                <span>Completed Plan Log</span>
+              </div>
+              <div class="table-wrap" style="margin-bottom: 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Plan</th>
+                      <th>Location</th>
+                      <th class="num">Year</th>
+                      <th class="num">Days</th>
+                      <th class="num">Turnkey</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${pastBuildRows}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-heading">
+              <span>Homeowner Reviews & Site Audits (${b.reviews.length})</span>
+              <small>Verified yakaIkaya builds</small>
+            </div>
+
+            ${reviewsHtml}
+
+            <div class="add-review-box">
+              <div style="font-weight: 700; font-size: 1.08rem; color: var(--forest); margin-bottom: 12px;">
+                Submit a Homeowner Build Review
+              </div>
+              <form onsubmit="submitReview(event)">
+                <div class="form-row">
+                  <input type="text" id="revAuthor" style="background: var(--surface);" placeholder="Your Full Name (e.g. Andile Zola)" required />
+                  <input type="text" id="revLocation" style="background: var(--surface);" placeholder="Town / Suburb (e.g. Qumbu / Midrand)" required />
+                </div>
+                <div class="form-row">
+                  <select id="revPlan" style="background: var(--surface);">
+                    <option value="YK-402 (280 m²)">Plan Built: YK-402 (280 m²)</option>
+                    <option value="YK-305 (165 m²)">Plan Built: YK-305 (165 m²)</option>
+                    <option value="YK-201 (92 m²)">Plan Built: YK-201 (92 m²)</option>
+                  </select>
+                  <select id="revRating" style="background: var(--surface);">
+                    <option value="5">Rating: 5.0 ★★★★★ (Excellent)</option>
+                    <option value="4.5">Rating: 4.5 ★★★★½ (Very Good)</option>
+                    <option value="4">Rating: 4.0 ★★★★☆ (Good)</option>
+                    <option value="3">Rating: 3.0 ★★★☆☆ (Average)</option>
+                  </select>
+                </div>
+                <textarea id="revComment" rows="3" style="width: 100%; background: var(--surface); margin-bottom: 12px;" placeholder="Share feedback on foundation quality, roof framing accuracy, timeline adherence, and material wastage..." required></textarea>
+                <button type="submit" class="btn" style="width: auto; padding: 12px 24px;">Post Verified Review</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyBuilderAndBook(builderId) {
+      selectedBuilderId = builderId;
+      showView("detailsView");
+      renderDetailsContent();
+      const el = document.getElementById("builderBookingSection");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function submitReview(event) {
+      event.preventDefault();
+      const b = buildersDirectory[activeProfileBuilderId];
+      if (!b) return;
+
+      const author = document.getElementById("revAuthor").value.trim();
+      const location = document.getElementById("revLocation").value.trim();
+      const planBuilt = document.getElementById("revPlan").value;
+      const rating = parseFloat(document.getElementById("revRating").value);
+      const comment = document.getElementById("revComment").value.trim();
+
+      b.reviews.unshift({
+        author,
+        location,
+        date: "December 2026",
+        planBuilt,
+        rating,
+        comment,
+        tags: ["New Homeowner Audit", "Verified Submission"]
+      });
+
+      const totalScore = b.rating * b.reviewCount + rating;
+      b.reviewCount += 1;
+      b.rating = Number((totalScore / b.reviewCount).toFixed(1));
+
+      renderBuilderProfile();
+    }
+
+    document.getElementById("backToListBtn").addEventListener("click", () => {
+      showView("listView");
+      renderPlansList();
+    });
+
+    document.getElementById("backFromProfileBtn").addEventListener("click", () => {
+      if (activePlan) {
+        showView("detailsView");
+        renderDetailsContent();
+      } else {
+        showView("listView");
+      }
+    });
+
+    document.getElementById("bedFilter").addEventListener("change", renderPlansList);
+    document.getElementById("roofFilter").addEventListener("change", renderPlansList);
+    document.getElementById("searchInput").addEventListener("input", renderPlansList);
+
+    // Initial render
+    renderPlansList();
+  </script>
 </body>
 </html>
